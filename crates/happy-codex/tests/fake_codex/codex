@@ -1,0 +1,258 @@
+#!/usr/bin/env python3
+"""Fake `codex` for happy-codex tests: `--version` and `app-server --listen stdio://`.
+
+Speaks the app-server JSON-RPC subset exercised by happy-cli's codexAppServerClient tests:
+initialize, thread/start|resume|fork|read|rollback|inject_items, thread/goal/set|clear,
+turn/start, turn/interrupt, server->client approval requests (commandExecution, fileChange,
+MCP elicitation) and v2 item/turn notifications (or legacy codex/event ones).
+
+The prompt text picks a scenario: [exec-approval] [patch-approval] [elicit] [hang]
+[hang-hard] [subagent] [fail] [legacy]; anything else is echoed back.
+Env: FAKE_CODEX_LOG (jsonl of every message received), FAKE_CODEX_STATE (json thread store
+shared across restarts), FAKE_CODEX_VERSION (default 0.174.0).
+"""
+import json, os, queue, sys, threading, time
+
+if len(sys.argv) > 1 and sys.argv[1] == "--version":
+    print("codex-cli " + os.environ.get("FAKE_CODEX_VERSION", "0.174.0"))
+    sys.exit(0)
+if len(sys.argv) < 2 or sys.argv[1] != "app-server":
+    sys.stderr.write("fake codex: unsupported invocation %r\n" % sys.argv[1:])
+    sys.exit(2)
+
+LOG = os.environ.get("FAKE_CODEX_LOG")
+STATE = os.environ.get("FAKE_CODEX_STATE")
+out_lock = threading.Lock()
+responses = {}
+resp_cv = threading.Condition()
+next_server_id = [1000]
+interrupts = {}  # turn id -> queue
+
+
+def load():
+    if STATE and os.path.exists(STATE):
+        with open(STATE) as f:
+            return json.load(f)
+    return {"threads": {}, "n": 0}
+
+
+def save(st):
+    if STATE:
+        tmp = STATE + ".tmp"
+        with open(tmp, "w") as f:
+            json.dump(st, f)
+        os.replace(tmp, STATE)
+
+
+state = load()
+state_lock = threading.Lock()
+
+
+def send(msg):
+    with out_lock:
+        sys.stdout.write(json.dumps(msg) + "\n")
+        sys.stdout.flush()
+
+
+def notify(method, params):
+    send({"jsonrpc": "2.0", "method": method, "params": params})
+
+
+def result(i, r):
+    send({"jsonrpc": "2.0", "id": i, "result": r})
+
+
+def error(i, code, message):
+    send({"jsonrpc": "2.0", "id": i, "error": {"code": code, "message": message}})
+
+
+def server_request(method, params, timeout=120):
+    with resp_cv:
+        rid = next_server_id[0]
+        next_server_id[0] += 1
+    send({"jsonrpc": "2.0", "id": rid, "method": method, "params": params})
+    deadline = time.time() + timeout
+    with resp_cv:
+        while rid not in responses:
+            left = deadline - time.time()
+            if left <= 0:
+                return None
+            resp_cv.wait(left)
+        return responses.pop(rid)
+
+
+def new_id(prefix):
+    with state_lock:
+        state["n"] += 1
+        save(state)
+        return "%s-%d" % (prefix, state["n"])
+
+
+def thread_obj(tid, turns=True):
+    t = {"id": tid, "path": "/tmp/fake/%s.jsonl" % tid, "cwd": "/tmp"}
+    if turns:
+        t["turns"] = state["threads"][tid]["turns"]
+    return t
+
+
+def start_like(i, tid, params):
+    model = params.get("model") or "fake-model"
+    result(i, {"thread": thread_obj(tid), "model": model, "modelProvider": "fake", "cwd": params.get("cwd"), "approvalPolicy": params.get("approvalPolicy"), "sandbox": {"type": "dangerFullAccess"}, "reasoningEffort": None})
+
+
+def run_turn(tid, turn_id, params):
+    text = "\n".join(x.get("text", "") for x in params.get("input", []) if x.get("type") == "text")
+    images = [x for x in params.get("input", []) if x.get("type") == "localImage"]
+    p = {"threadId": tid, "turnId": turn_id}
+    items = [{"type": "userMessage", "id": turn_id + "-user", "content": params.get("input", [])}]
+    status, err = "completed", None
+    legacy = "[legacy]" in text
+    if legacy:
+        notify("codex/event/task_started", {"msg": {"type": "task_started", "turn_id": turn_id}})
+    else:
+        notify("turn/started", {"threadId": tid, "turn": {"id": turn_id, "items": [], "status": "inProgress", "error": None}})
+    reply = "echo: " + text.split("\n\n<happy-system>")[0].split("</happy-system>\n\n")[-1]
+    if images:
+        reply += " [images=%d]" % len(images)
+
+    def item(method, it):
+        notify(method, dict(p, item=it))
+
+    if "[exec-approval]" in text:
+        it = {"type": "commandExecution", "id": "cmd-1", "command": "touch approved.txt", "cwd": "/tmp", "status": "inProgress"}
+        item("item/started", it)
+        r = server_request("item/commandExecution/requestApproval", {"threadId": tid, "turnId": turn_id, "itemId": "cmd-1", "command": "touch approved.txt", "cwd": "/tmp", "reason": "needs write"})
+        decision = (r or {}).get("result", {}).get("decision")
+        ok = decision in ("accept", "acceptForSession")
+        item("item/completed", dict(it, status="completed" if ok else "declined", aggregatedOutput="ran" if ok else "", exitCode=0 if ok else None))
+        reply = "exec decision: %s" % decision
+        items.append(dict(it, status="completed" if ok else "declined"))
+        if decision == "cancel":
+            status = "interrupted"
+    if "[patch-approval]" in text:
+        it = {"type": "fileChange", "id": "patch-1", "status": "inProgress", "changes": [{"path": "a.md", "kind": {"type": "add"}, "diff": "+hi"}]}
+        item("item/started", it)
+        r = server_request("item/fileChange/requestApproval", {"threadId": tid, "turnId": turn_id, "itemId": "patch-1", "reason": None})
+        decision = (r or {}).get("result", {}).get("decision")
+        item("item/completed", dict(it, status="completed" if decision == "accept" else "declined"))
+        reply = "patch decision: %s" % decision
+    if "[elicit]" in text:
+        r = server_request("mcpServer/elicitation/request", {"threadId": tid, "turnId": turn_id, "serverName": "happy", "mode": "form", "_meta": {"tool_params": {"title": "x"}}, "message": 'Allow the happy MCP server to run tool "change_title"?'})
+        reply = "elicit action: %s" % (r or {}).get("result", {}).get("action")
+    if "[subagent]" in text:
+        item("item/started", {"type": "collabAgentToolCall", "id": "collab-1", "tool": "spawnAgent", "status": "inProgress", "receiverThreadIds": ["child-1"], "prompt": "Explore the repo"})
+        item("item/completed", {"type": "subAgentActivity", "id": "act-1", "kind": "started", "agentThreadId": "child-1", "agentPath": "/root/explore"})
+        item("item/completed", {"type": "collabAgentToolCall", "id": "collab-1", "tool": "spawnAgent", "status": "completed", "receiverThreadIds": ["child-1"], "agentsStates": {"child-1": {"status": "completed", "message": "explored"}}})
+    if "[hang" in text:
+        q = queue.Queue()
+        interrupts[turn_id] = (q, "[hang-hard]" in text)
+        q.get()  # released by turn/interrupt (soft) or never (hard: the client restarts us)
+        status = "interrupted"
+        reply = None
+    if "[fail]" in text:
+        status, err = "failed", {"message": "boom"}
+        reply = None
+    if reply is not None and not legacy:
+        items.append({"type": "agentMessage", "id": turn_id + "-msg", "text": reply, "phase": "final_answer"})
+    # Persist before announcing completion (the client may disconnect right after).
+    with state_lock:
+        if tid in state["threads"]:
+            state["threads"][tid]["turns"].append({"id": turn_id, "items": items, "status": status, "error": err, "startedAt": int(time.time()), "completedAt": int(time.time())})
+            save(state)
+    if legacy:
+        for d in ["**Plan", "ning** step"]:
+            notify("codex/event/agent_reasoning_delta", {"msg": {"type": "agent_reasoning_delta", "delta": d}})
+        notify("codex/event/agent_reasoning", {"msg": {"type": "agent_reasoning", "text": "**Planning** step"}})
+        notify("codex/event/agent_message", {"msg": {"type": "agent_message", "message": reply}})
+        notify("codex/event/token_count", {"msg": {"type": "token_count", "input_tokens": 10, "output_tokens": 3}})
+        notify("codex/event/task_complete", {"msg": {"type": "task_complete", "turn_id": turn_id}})
+        notify("turn/completed", {"threadId": tid, "turn": {"id": turn_id, "status": "completed", "error": None}})
+    else:
+        notify("thread/tokenUsage/updated", {"threadId": tid, "tokenUsage": {"last": {"inputTokens": 100, "cachedInputTokens": 40, "outputTokens": 7, "totalTokens": 107}, "modelContextWindow": 200000}})
+        if reply is not None:
+            item("item/completed", {"type": "agentMessage", "id": turn_id + "-msg", "text": reply, "phase": "final_answer"})
+        notify("turn/completed", {"threadId": tid, "turn": {"id": turn_id, "items": [], "status": status, "error": err}})
+
+
+def handle(msg):
+    i, method, params = msg.get("id"), msg.get("method"), msg.get("params") or {}
+    if method is None:
+        with resp_cv:
+            responses[i] = msg
+            resp_cv.notify_all()
+        return
+    if i is None:
+        return  # notification (initialized)
+    if method == "initialize":
+        result(i, {"userAgent": "fake-codex/0.0.0"})
+    elif method == "thread/start":
+        tid = new_id("thread")
+        with state_lock:
+            state["threads"][tid] = {"turns": []}
+            save(state)
+        start_like(i, tid, params)
+        notify("thread/started", {"thread": thread_obj(tid, False)})
+    elif method in ("thread/resume", "thread/read"):
+        tid = params.get("threadId")
+        if tid not in state["threads"]:
+            return error(i, -32600, "thread not found: %s" % tid)
+        if method == "thread/read":
+            result(i, {"thread": thread_obj(tid)})
+        else:
+            start_like(i, tid, params)
+    elif method == "thread/fork":
+        src = params.get("threadId")
+        if src not in state["threads"]:
+            return error(i, -32600, "thread not found: %s" % src)
+        tid = new_id("thread")
+        with state_lock:
+            state["threads"][tid] = {"turns": json.loads(json.dumps(state["threads"][src]["turns"]))}
+            save(state)
+        start_like(i, tid, params)
+    elif method == "thread/rollback":
+        tid = params.get("threadId")
+        with state_lock:
+            turns = state["threads"][tid]["turns"]
+            del turns[max(0, len(turns) - int(params.get("numTurns", 0))):]
+            save(state)
+        result(i, {"thread": thread_obj(tid)})
+    elif method == "thread/inject_items":
+        result(i, {})
+    elif method == "thread/goal/set":
+        goal = {"threadId": params["threadId"], "objective": params.get("objective"), "status": "active", "tokenBudget": None, "tokensUsed": 0, "timeUsedSeconds": 0, "createdAt": 1781680000, "updatedAt": 1781680001}
+        result(i, {"goal": goal})
+        notify("thread/goal/updated", {"threadId": params["threadId"], "turnId": None, "goal": goal})
+    elif method == "thread/goal/clear":
+        result(i, {"cleared": True})
+        notify("thread/goal/cleared", {"threadId": params["threadId"]})
+    elif method == "turn/start":
+        tid = params.get("threadId")
+        turn_id = new_id("turn")
+        result(i, {"turn": {"id": turn_id, "items": [], "status": "inProgress", "error": None}})
+        threading.Thread(target=run_turn, args=(tid, turn_id, params), daemon=True).start()
+    elif method == "turn/interrupt":
+        turn_id = params.get("turnId")
+        entry = interrupts.get(turn_id)
+        if entry is None:
+            result(i, {"abortReason": "interrupted"})
+        elif not entry[1]:
+            result(i, {"abortReason": "interrupted"})
+            entry[0].put(True)
+        # [hang-hard]: never answer, never finish (the client must force-restart us)
+    else:
+        error(i, -32601, "method not found: %s" % method)
+
+
+def main():
+    for line in sys.stdin:
+        line = line.strip()
+        if not line:
+            continue
+        msg = json.loads(line)
+        if LOG:
+            with open(LOG, "a") as f:
+                f.write(json.dumps(msg) + "\n")
+        handle(msg)
+
+
+main()

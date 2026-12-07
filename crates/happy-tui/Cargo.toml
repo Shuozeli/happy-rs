@@ -1,0 +1,10 @@
+[package]
+name = "happy-tui"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+description = "Terminal displays for non-Claude agents (ui/ink CodexDisplay/GeminiDisplay/AgyDisplay + messageBuffer)"
+
+[dependencies]
+crossterm.workspace = true
+ratatui.workspace = true

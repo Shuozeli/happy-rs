@@ -1,0 +1,754 @@
+[
+ {
+  "name": "ws_basic_acks",
+  "autoack": {
+   "question": [
+    "the-answer",
+    {
+     "x": 1
+    }
+   ]
+  },
+  "steps": [
+   {
+    "op": "manager",
+    "opts": {
+     "transports": [
+      "websocket"
+     ]
+    }
+   },
+   {
+    "op": "socket",
+    "s": "a",
+    "auth": {
+     "token": "t",
+     "k": "v"
+    }
+   },
+   {
+    "op": "wait",
+    "for": "connect"
+   },
+   {
+    "op": "emit",
+    "s": "a",
+    "event": "echo",
+    "args": [
+     {
+      "a": "\u00fc",
+      "n": 1.5,
+      "z": null
+     },
+     "x",
+     [
+      1,
+      2
+     ]
+    ],
+    "ack": true
+   },
+   {
+    "op": "wait",
+    "for": "ack:3"
+   },
+   {
+    "op": "emit",
+    "s": "a",
+    "event": "echo",
+    "args": [
+     "noack"
+    ]
+   },
+   {
+    "op": "wait",
+    "for": "event:echoed"
+   },
+   {
+    "op": "emit",
+    "s": "a",
+    "event": "ask"
+   },
+   {
+    "op": "wait",
+    "for": "event:answer"
+   },
+   {
+    "op": "emit",
+    "s": "a",
+    "event": "hello"
+   },
+   {
+    "op": "wait",
+    "for": "event:hello-back"
+   }
+  ]
+ },
+ {
+  "name": "polling_only",
+  "steps": [
+   {
+    "op": "manager",
+    "opts": {
+     "transports": [
+      "polling"
+     ]
+    }
+   },
+   {
+    "op": "socket",
+    "s": "a",
+    "auth": {
+     "token": "t"
+    }
+   },
+   {
+    "op": "wait",
+    "for": "connect"
+   },
+   {
+    "op": "emit",
+    "s": "a",
+    "event": "echo",
+    "args": [
+     "p1"
+    ],
+    "ack": true
+   },
+   {
+    "op": "wait",
+    "for": "ack:3"
+   },
+   {
+    "op": "emit",
+    "s": "a",
+    "event": "bin",
+    "ack": true
+   },
+   {
+    "op": "wait",
+    "for": "ack:5"
+   },
+   {
+    "op": "transport"
+   }
+  ]
+ },
+ {
+  "name": "upgrade_with_burst",
+  "steps": [
+   {
+    "op": "manager",
+    "opts": {
+     "transports": [
+      "polling",
+      "websocket"
+     ]
+    }
+   },
+   {
+    "op": "socket",
+    "s": "a",
+    "auth": {
+     "token": "t"
+    }
+   },
+   {
+    "op": "wait",
+    "for": "connect"
+   },
+   {
+    "op": "emit",
+    "s": "a",
+    "event": "echo",
+    "args": [
+     "b0"
+    ]
+   },
+   {
+    "op": "emit",
+    "s": "a",
+    "event": "echo",
+    "args": [
+     "b1"
+    ]
+   },
+   {
+    "op": "emit",
+    "s": "a",
+    "event": "echo",
+    "args": [
+     "b2"
+    ]
+   },
+   {
+    "op": "emit",
+    "s": "a",
+    "event": "echo",
+    "args": [
+     "b3"
+    ]
+   },
+   {
+    "op": "emit",
+    "s": "a",
+    "event": "echo",
+    "args": [
+     "b4"
+    ]
+   },
+   {
+    "op": "wait",
+    "for": "event:echoed",
+    "n": 5
+   },
+   {
+    "op": "sleep",
+    "ms": 500
+   },
+   {
+    "op": "transport"
+   }
+  ]
+ },
+ {
+  "name": "binary_both_ways",
+  "steps": [
+   {
+    "op": "manager",
+    "opts": {
+     "transports": [
+      "websocket"
+     ]
+    }
+   },
+   {
+    "op": "socket",
+    "s": "a",
+    "auth": {
+     "token": "t"
+    }
+   },
+   {
+    "op": "wait",
+    "for": "connect"
+   },
+   {
+    "op": "emit",
+    "s": "a",
+    "event": "bin",
+    "ack": true
+   },
+   {
+    "op": "wait",
+    "for": "ack:3"
+   },
+   {
+    "op": "emit",
+    "s": "a",
+    "event": "echo",
+    "args": [
+     {
+      "blob": {
+       "$bin": "AP8H"
+      },
+      "deep": [
+       {
+        "$bin": ""
+       }
+      ]
+     },
+     {
+      "$bin": "aGk="
+     }
+    ],
+    "ack": true
+   },
+   {
+    "op": "wait",
+    "for": "ack:5"
+   },
+   {
+    "op": "emit",
+    "s": "a",
+    "event": "server-bin"
+   },
+   {
+    "op": "wait",
+    "for": "event:bin-event"
+   }
+  ]
+ },
+ {
+  "name": "namespaces",
+  "steps": [
+   {
+    "op": "manager",
+    "opts": {
+     "transports": [
+      "websocket"
+     ]
+    }
+   },
+   {
+    "op": "socket",
+    "s": "root",
+    "nsp": "/",
+    "auth": {
+     "token": "t"
+    }
+   },
+   {
+    "op": "socket",
+    "s": "adm",
+    "nsp": "/admin",
+    "auth": {
+     "token": "t2"
+    }
+   },
+   {
+    "op": "wait",
+    "s": "root",
+    "for": "connect"
+   },
+   {
+    "op": "wait",
+    "s": "adm",
+    "for": "connect"
+   },
+   {
+    "op": "emit",
+    "s": "adm",
+    "event": "hello"
+   },
+   {
+    "op": "wait",
+    "s": "adm",
+    "for": "event:hello-back"
+   },
+   {
+    "op": "emit",
+    "s": "adm",
+    "event": "echo",
+    "args": [
+     "a"
+    ],
+    "ack": true
+   },
+   {
+    "op": "wait",
+    "for": "ack:7"
+   },
+   {
+    "op": "disconnect",
+    "s": "adm"
+   },
+   {
+    "op": "emit",
+    "s": "root",
+    "event": "echo",
+    "args": [
+     "still"
+    ],
+    "ack": true
+   },
+   {
+    "op": "wait",
+    "for": "ack:10"
+   }
+  ]
+ },
+ {
+  "name": "connect_error_middleware",
+  "steps": [
+   {
+    "op": "manager",
+    "opts": {
+     "transports": [
+      "websocket"
+     ]
+    }
+   },
+   {
+    "op": "socket",
+    "s": "a",
+    "auth": {}
+   },
+   {
+    "op": "wait",
+    "for": "connect_error"
+   },
+   {
+    "op": "sleep",
+    "ms": 300
+   }
+  ]
+ },
+ {
+  "name": "server_disconnect_no_reconnect",
+  "steps": [
+   {
+    "op": "manager",
+    "opts": {
+     "transports": [
+      "websocket"
+     ],
+     "reconnectionDelay": 50,
+     "reconnectionDelayMax": 100
+    }
+   },
+   {
+    "op": "socket",
+    "s": "a",
+    "auth": {
+     "token": "t"
+    }
+   },
+   {
+    "op": "wait",
+    "for": "connect"
+   },
+   {
+    "op": "emit",
+    "s": "a",
+    "event": "kick"
+   },
+   {
+    "op": "wait",
+    "for": "disconnect"
+   },
+   {
+    "op": "sleep",
+    "ms": 500
+   },
+   {
+    "op": "connect",
+    "s": "a"
+   },
+   {
+    "op": "wait",
+    "for": "connect",
+    "n": 2
+   }
+  ]
+ },
+ {
+  "name": "reconnect_offline_buffer_dynamic_auth",
+  "steps": [
+   {
+    "op": "manager",
+    "opts": {
+     "transports": [
+      "websocket"
+     ],
+     "reconnectionDelay": 50,
+     "reconnectionDelayMax": 100
+    }
+   },
+   {
+    "op": "socket",
+    "s": "a",
+    "auth": "dynamic"
+   },
+   {
+    "op": "wait",
+    "for": "connect"
+   },
+   {
+    "op": "emit",
+    "s": "a",
+    "event": "kill-conn"
+   },
+   {
+    "op": "wait",
+    "for": "disconnect"
+   },
+   {
+    "op": "emit",
+    "s": "a",
+    "event": "echo",
+    "args": [
+     "buffered"
+    ]
+   },
+   {
+    "op": "wait",
+    "for": "connect",
+    "n": 2
+   },
+   {
+    "op": "wait",
+    "for": "event:echoed"
+   },
+   {
+    "op": "emit",
+    "s": "a",
+    "event": "hello"
+   },
+   {
+    "op": "wait",
+    "for": "event:hello-back"
+   }
+  ]
+ },
+ {
+  "name": "connection_state_recovery",
+  "steps": [
+   {
+    "op": "manager",
+    "opts": {
+     "transports": [
+      "websocket"
+     ],
+     "reconnectionDelay": 300,
+     "reconnectionDelayMax": 300
+    }
+   },
+   {
+    "op": "socket",
+    "s": "a",
+    "auth": {
+     "token": "t"
+    }
+   },
+   {
+    "op": "wait",
+    "for": "connect"
+   },
+   {
+    "op": "emit",
+    "s": "a",
+    "event": "room-emit",
+    "args": [
+     2
+    ]
+   },
+   {
+    "op": "wait",
+    "for": "event:r",
+    "n": 2
+   },
+   {
+    "op": "emit",
+    "s": "a",
+    "event": "kill-and-emit"
+   },
+   {
+    "op": "wait",
+    "for": "connect",
+    "n": 2
+   },
+   {
+    "op": "wait",
+    "for": "event:missed"
+   }
+  ],
+  "server": "recovery"
+ },
+ {
+  "name": "ack_timeout_and_disconnect_reject",
+  "steps": [
+   {
+    "op": "manager",
+    "opts": {
+     "transports": [
+      "websocket"
+     ],
+     "reconnectionDelay": 50,
+     "reconnectionDelayMax": 100
+    }
+   },
+   {
+    "op": "socket",
+    "s": "a",
+    "auth": {
+     "token": "t"
+    }
+   },
+   {
+    "op": "wait",
+    "for": "connect"
+   },
+   {
+    "op": "emit",
+    "s": "a",
+    "event": "nack",
+    "ack": true,
+    "timeout": 150
+   },
+   {
+    "op": "wait",
+    "for": "ack:3"
+   },
+   {
+    "op": "emit",
+    "s": "a",
+    "event": "nack",
+    "ack": true
+   },
+   {
+    "op": "sleep",
+    "ms": 50
+   },
+   {
+    "op": "emit",
+    "s": "a",
+    "event": "kill-conn"
+   },
+   {
+    "op": "wait",
+    "for": "ack:5"
+   },
+   {
+    "op": "wait",
+    "for": "connect",
+    "n": 2
+   },
+   {
+    "op": "emit",
+    "s": "a",
+    "event": "connect"
+   }
+  ]
+ },
+ {
+  "name": "retries_queue",
+  "steps": [
+   {
+    "op": "manager",
+    "opts": {
+     "transports": [
+      "websocket"
+     ]
+    }
+   },
+   {
+    "op": "socket",
+    "s": "a",
+    "auth": {
+     "token": "t"
+    },
+    "retries": 3,
+    "ackTimeout": 150
+   },
+   {
+    "op": "wait",
+    "for": "connect"
+   },
+   {
+    "op": "emit",
+    "s": "a",
+    "event": "flaky",
+    "args": [
+     2
+    ],
+    "ack": true
+   },
+   {
+    "op": "wait",
+    "for": "ack:3"
+   },
+   {
+    "op": "emit",
+    "s": "a",
+    "event": "flaky",
+    "args": [
+     100
+    ],
+    "ack": true
+   },
+   {
+    "op": "wait",
+    "for": "ack:5"
+   }
+  ]
+ },
+ {
+  "name": "volatile_and_offline_buffer_before_connect",
+  "steps": [
+   {
+    "op": "manager",
+    "opts": {
+     "transports": [
+      "websocket"
+     ],
+     "autoConnect": false
+    }
+   },
+   {
+    "op": "socket",
+    "s": "a",
+    "auth": {
+     "token": "t"
+    }
+   },
+   {
+    "op": "emit",
+    "s": "a",
+    "event": "echo",
+    "args": [
+     "dropped"
+    ],
+    "volatile": true
+   },
+   {
+    "op": "emit",
+    "s": "a",
+    "event": "echo",
+    "args": [
+     "kept"
+    ]
+   },
+   {
+    "op": "connect",
+    "s": "a"
+   },
+   {
+    "op": "wait",
+    "for": "event:echoed"
+   },
+   {
+    "op": "sleep",
+    "ms": 200
+   }
+  ]
+ },
+ {
+  "name": "no_reconnection_option",
+  "steps": [
+   {
+    "op": "manager",
+    "opts": {
+     "transports": [
+      "websocket"
+     ],
+     "reconnection": false
+    }
+   },
+   {
+    "op": "socket",
+    "s": "a",
+    "auth": {
+     "token": "t"
+    }
+   },
+   {
+    "op": "wait",
+    "for": "connect"
+   },
+   {
+    "op": "emit",
+    "s": "a",
+    "event": "kill-conn"
+   },
+   {
+    "op": "wait",
+    "for": "disconnect"
+   },
+   {
+    "op": "sleep",
+    "ms": 400
+   }
+  ]
+ }
+]

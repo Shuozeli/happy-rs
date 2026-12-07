@@ -1,0 +1,16 @@
+[package]
+name = "session-mappers"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+description = "Claude transcript -> Happy session-protocol mapping and SDK -> transcript-line conversion (port of happy-cli sessionProtocolMapper.ts / sdkToLogConverter.ts)"
+
+[dependencies]
+happy-protocol = { path = "../happy-protocol" }
+serde_json.workspace = true
+sha2.workspace = true
+uuid.workspace = true
+indexmap.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

@@ -1,0 +1,29 @@
+[package]
+name = "happy-codex"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+description = "Codex integration for happy-rs: `codex app-server` JSON-RPC client, Codex session runner, Codex -> Happy session-protocol mapper (port of happy-cli/src/codex)"
+
+[dependencies]
+happy-protocol = { path = "../happy-protocol" }
+happy-client = { path = "../happy-client" }
+agent-runtime = { path = "../agent-runtime" }
+session-mappers = { path = "../session-mappers" }
+happy-claude = { path = "../happy-claude" }
+happy-tui = { path = "../happy-tui" }
+serde.workspace = true
+serde_json.workspace = true
+tokio = { workspace = true, features = ["fs", "io-std"] }
+tokio-util.workspace = true
+futures-util.workspace = true
+indexmap.workspace = true
+sha2.workspace = true
+uuid.workspace = true
+libc.workspace = true
+reqwest.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+socketio = { path = "../socketio" }
+tokio = { workspace = true, features = ["rt-multi-thread"] }

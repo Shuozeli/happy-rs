@@ -1,0 +1,3522 @@
+{
+ "auth": {
+  "base64": [
+   {
+    "bytes": [],
+    "enc": ""
+   },
+   {
+    "bytes": [
+     0
+    ],
+    "enc": "AA"
+   },
+   {
+    "bytes": [
+     251,
+     255
+    ],
+    "enc": "-_8"
+   },
+   {
+    "bytes": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "enc": "AQIDBAU"
+   },
+   {
+    "bytes": [
+     0,
+     4,
+     8,
+     12,
+     16,
+     20,
+     24,
+     28,
+     32,
+     36,
+     40,
+     44,
+     48,
+     52,
+     56,
+     60,
+     64,
+     68,
+     72,
+     76,
+     80,
+     84,
+     88,
+     92,
+     96,
+     100,
+     104,
+     108,
+     112,
+     116,
+     120,
+     124,
+     128,
+     132,
+     136,
+     140,
+     144,
+     148,
+     152,
+     156,
+     160,
+     164,
+     168,
+     172,
+     176,
+     180,
+     184,
+     188,
+     192,
+     196,
+     200,
+     204,
+     208,
+     212,
+     216,
+     220,
+     224,
+     228,
+     232,
+     236,
+     240,
+     244,
+     248,
+     252
+    ],
+    "enc": "AAQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyAhIiMkJSYnKCkqKywtLi8wMTIzNDU2Nzg5Ojs8PT4_A"
+   }
+  ],
+  "decode": [
+   {
+    "input": "",
+    "bytes": []
+   },
+   {
+    "input": "AA",
+    "bytes": [
+     0
+    ]
+   },
+   {
+    "input": "AQ==",
+    "bytes": [
+     1
+    ]
+   },
+   {
+    "input": "-_8",
+    "bytes": [
+     251,
+     255
+    ]
+   },
+   {
+    "input": "+/8",
+    "bytes": [
+     251,
+     255
+    ]
+   },
+   {
+    "input": "AQIDBAU",
+    "bytes": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   }
+  ],
+  "payloads": [
+   {
+    "input": {
+     "deviceId": "abc123",
+     "clientId": "node-host",
+     "clientMode": "backend",
+     "role": "operator",
+     "scopes": [
+      "operator.admin"
+     ],
+     "signedAtMs": 1700000000000,
+     "token": null,
+     "nonce": "testnonce"
+    },
+    "output": "v2|abc123|node-host|backend|operator|operator.admin|1700000000000||testnonce"
+   },
+   {
+    "input": {
+     "deviceId": "abc123",
+     "clientId": "node-host",
+     "clientMode": "backend",
+     "role": "operator",
+     "scopes": [
+      "operator.admin",
+      "operator.approvals"
+     ],
+     "signedAtMs": 1700000000000,
+     "token": "mytoken",
+     "nonce": "n"
+    },
+    "output": "v2|abc123|node-host|backend|operator|operator.admin,operator.approvals|1700000000000|mytoken|n"
+   },
+   {
+    "input": {
+     "deviceId": "d",
+     "clientId": "c",
+     "clientMode": "m",
+     "role": "r",
+     "scopes": [],
+     "signedAtMs": 0,
+     "nonce": ""
+    },
+    "output": "v2|d|c|m|r||0||"
+   }
+  ],
+  "identities": [
+   {
+    "seed": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32
+    ],
+    "identity": {
+     "deviceId": "65b60673d6ed884bf01c2c222d82ada0740f29ac3355d6a925c81f17f47a27b8",
+     "publicKey": "ebVWLo_mVPlAeLES6KmLp5AfhTrmlb7X4OORC60ElmQ",
+     "privateKey": "AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA"
+    },
+    "rewritten": "{\n  \"version\": 1,\n  \"deviceId\": \"65b60673d6ed884bf01c2c222d82ada0740f29ac3355d6a925c81f17f47a27b8\",\n  \"publicKey\": \"ebVWLo_mVPlAeLES6KmLp5AfhTrmlb7X4OORC60ElmQ\",\n  \"privateKey\": \"AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA\",\n  \"createdAtMs\": 1,\n  \"extra\": [\n    1\n  ]\n}",
+    "sigs": [
+     {
+      "msg": "v2|x|node-host|backend|operator|operator.admin|1700000000000||n",
+      "sig": "VFDJAVeDPas25r3k_JAY9SV74Un0cpG8mkHbsR-zNFYnaXDgvqSuYo5HCDIkyCNXS9YsoWYkug6zfc-KkS4rCA"
+     },
+     {
+      "msg": "",
+      "sig": "2UUr1MyAvOz0oYiVCUZG6Rpam78bJwfgU5ayz2fJwrfZuEeg1WJCXMu3EDjHZJ_cv9du4OgkfI7JMmmZtiVqCw"
+     },
+     {
+      "msg": "ünïcödé ✓",
+      "sig": "DZ0WlPdlyCl0OTAxG5FQ1qp4rY3j9aynp1YxYUIOQMHsjCQ2DN_AaUtn__3cvOITYraOaU7Gst6jWphNKHxtCg"
+     }
+    ]
+   },
+   {
+    "seed": [
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7
+    ],
+    "identity": {
+     "deviceId": "fe812c12f3ab4ce6ac5db69ac352f906cb1b11ef43fb33e252ef7ff552263889",
+     "publicKey": "6kpsY-KcUgq-9VB7Ey7F-ZVHdq6-vnuSQh7qaRRG0iw",
+     "privateKey": "BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwc"
+    },
+    "rewritten": "{\n  \"version\": 1,\n  \"deviceId\": \"fe812c12f3ab4ce6ac5db69ac352f906cb1b11ef43fb33e252ef7ff552263889\",\n  \"publicKey\": \"6kpsY-KcUgq-9VB7Ey7F-ZVHdq6-vnuSQh7qaRRG0iw\",\n  \"privateKey\": \"BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwc\",\n  \"createdAtMs\": 1,\n  \"extra\": [\n    1\n  ]\n}",
+    "sigs": [
+     {
+      "msg": "v2|x|node-host|backend|operator|operator.admin|1700000000000||n",
+      "sig": "DvhVWJCcaPtLNIJ2472EF7I1dm7b08X9BAOGz_dWOlo_QxQvYHocPIhTwwLqh6B2xNS7JoU78y7RY1M-MrYjAw"
+     },
+     {
+      "msg": "",
+      "sig": "TDWTNoBeDbNdMz6Fp4bwopfR3uLuZKXS1paCn9tCDVYBVe3b0wTm0mcBZlj3gvc21hH_mHksUTTdlZGHo_MJBA"
+     },
+     {
+      "msg": "ünïcödé ✓",
+      "sig": "ohs8xIXEN-Jl4P76R6BFpeFOuujTVZff0wJT3j5_mgonI0rwpgydosDohnu9kacho-JRHugCVidumXxz6Ml_Bg"
+     }
+    ]
+   },
+   {
+    "seed": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "identity": {
+     "deviceId": "139e3940e64b5491722088d9a0d741628fc826e09475d341a780acde3c4b8070",
+     "publicKey": "O2onvM62pC1io6jQKm8Nc2UyFXcd4kOmOsBIoYtZ2ik",
+     "privateKey": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    },
+    "rewritten": "{\n  \"version\": 1,\n  \"deviceId\": \"139e3940e64b5491722088d9a0d741628fc826e09475d341a780acde3c4b8070\",\n  \"publicKey\": \"O2onvM62pC1io6jQKm8Nc2UyFXcd4kOmOsBIoYtZ2ik\",\n  \"privateKey\": \"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\n  \"createdAtMs\": 1,\n  \"extra\": [\n    1\n  ]\n}",
+    "sigs": [
+     {
+      "msg": "v2|x|node-host|backend|operator|operator.admin|1700000000000||n",
+      "sig": "QPG4URnuCYTEKhMna_P-b7xDhJhodx89cAo97DzSF54favngHI1Z8Jht7sGhaN6fpTVFIbVuNO2gvkbeLXMABQ"
+     },
+     {
+      "msg": "",
+      "sig": "j4lbPK_iyVBgOdDipmOCVoAEZ0_o0jd4UJLkDWqvSD5PxgFocF8x8QFZYTjOIao1fA0yoGT0I9w-5Ko6v1P4Aw"
+     },
+     {
+      "msg": "ünïcödé ✓",
+      "sig": "BfaZcRRUuvNhMGFIx1smVbeT97J2v_nry9vccbb22OeIkLLK9SwcbO5iyfDK8-Zqld1emDzc2xVeTSjW5f0nAQ"
+     }
+    ]
+   }
+  ]
+ },
+ "mapper": [
+  {
+   "name": "turn",
+   "ops": [
+    {
+     "op": "reset"
+    },
+    {
+     "op": "event",
+     "event": "chat",
+     "payload": {
+      "runId": "r",
+      "sessionKey": "k",
+      "seq": 1,
+      "state": "started"
+     }
+    },
+    {
+     "op": "event",
+     "event": "chat",
+     "payload": {
+      "state": "thinking",
+      "message": {
+       "role": "assistant",
+       "content": [
+        {
+         "type": "text",
+         "text": "Let me think"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "op": "event",
+     "event": "chat",
+     "payload": {
+      "state": "thinking",
+      "message": {
+       "role": "assistant",
+       "content": ""
+      }
+     }
+    },
+    {
+     "op": "event",
+     "event": "chat",
+     "payload": {
+      "state": "delta",
+      "message": {
+       "role": "assistant",
+       "content": [
+        {
+         "type": "text",
+         "text": "Hel"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "op": "event",
+     "event": "chat",
+     "payload": {
+      "state": "delta",
+      "message": {
+       "role": "assistant",
+       "content": [
+        {
+         "type": "text",
+         "text": "Hello"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "op": "event",
+     "event": "chat",
+     "payload": {
+      "state": "delta",
+      "message": {
+       "role": "assistant",
+       "content": [
+        {
+         "type": "text",
+         "text": "Hello"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "op": "event",
+     "event": "chat",
+     "payload": {
+      "state": "delta",
+      "message": {
+       "role": "assistant",
+       "content": "Hello, wor"
+      }
+     }
+    },
+    {
+     "op": "event",
+     "event": "chat",
+     "payload": {
+      "state": "delta",
+      "message": {
+       "role": "assistant",
+       "content": [
+        {
+         "type": "text",
+         "text": "Hello, "
+        },
+        {
+         "type": "image"
+        },
+        {
+         "type": "text",
+         "text": "world😀"
+        },
+        {
+         "type": "text",
+         "text": ""
+        }
+       ]
+      }
+     }
+    },
+    {
+     "op": "event",
+     "event": "chat",
+     "payload": {
+      "state": "tool",
+      "toolName": "bash",
+      "toolArgs": {
+       "cmd": "ls",
+       "n": [
+        1,
+        {
+         "a": null
+        }
+       ]
+      },
+      "toolCallId": "call-1"
+     }
+    },
+    {
+     "op": "event",
+     "event": "chat",
+     "payload": {
+      "state": "tool",
+      "toolName": "read"
+     }
+    },
+    {
+     "op": "event",
+     "event": "chat",
+     "payload": {
+      "state": "tool"
+     }
+    },
+    {
+     "op": "event",
+     "event": "chat",
+     "payload": {
+      "state": "tool",
+      "toolName": null,
+      "toolArgs": null,
+      "toolCallId": null
+     }
+    },
+    {
+     "op": "event",
+     "event": "chat",
+     "payload": {
+      "state": "final",
+      "message": {
+       "role": "assistant",
+       "content": [
+        {
+         "type": "text",
+         "text": "Hello, world😀!"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "op": "event",
+     "event": "chat",
+     "payload": {
+      "state": "final",
+      "message": {
+       "role": "assistant",
+       "content": [
+        {
+         "type": "text",
+         "text": "again"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "op": "event",
+     "event": "chat",
+     "payload": {
+      "state": "final"
+     }
+    },
+    {
+     "op": "event",
+     "event": "chat",
+     "payload": {
+      "state": "delta"
+     }
+    },
+    {
+     "op": "event",
+     "event": "chat",
+     "payload": {
+      "state": "delta",
+      "delta": "ignored delta field"
+     }
+    },
+    {
+     "op": "event",
+     "event": "chat",
+     "payload": {
+      "state": "weird"
+     }
+    },
+    {
+     "op": "event",
+     "event": "chat",
+     "payload": {
+      "state": "error",
+      "errorMessage": "model overloaded"
+     }
+    },
+    {
+     "op": "event",
+     "event": "chat",
+     "payload": {
+      "state": "error"
+     }
+    },
+    {
+     "op": "event",
+     "event": "presence",
+     "payload": {
+      "state": "delta",
+      "message": {
+       "role": "assistant",
+       "content": [
+        {
+         "type": "text",
+         "text": "not chat"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "op": "event",
+     "event": "agent",
+     "payload": {}
+    }
+   ],
+   "results": [
+    [],
+    [
+     {
+      "type": "status",
+      "status": "running"
+     }
+    ],
+    [
+     {
+      "type": "event",
+      "name": "thinking",
+      "payload": {
+       "text": "Let me think",
+       "streaming": true
+      }
+     }
+    ],
+    [],
+    [
+     {
+      "type": "model-output",
+      "textDelta": "Hel"
+     }
+    ],
+    [
+     {
+      "type": "model-output",
+      "textDelta": "lo"
+     }
+    ],
+    [],
+    [
+     {
+      "type": "model-output",
+      "textDelta": ", wor"
+     }
+    ],
+    [
+     {
+      "type": "model-output",
+      "textDelta": "ld😀"
+     }
+    ],
+    [
+     {
+      "type": "tool-call",
+      "toolName": "bash",
+      "args": {
+       "cmd": "ls",
+       "n": [
+        1,
+        {
+         "a": null
+        }
+       ]
+      },
+      "callId": "call-1"
+     }
+    ],
+    [
+     {
+      "type": "tool-call",
+      "toolName": "read",
+      "args": {},
+      "callId": "0a033660-e32e-4f68-97a0-bc0b63a0143d"
+     }
+    ],
+    [
+     {
+      "type": "tool-call",
+      "toolName": "unknown",
+      "args": {},
+      "callId": "ed50aef1-5f3e-4a93-b3db-4751e8940d2e"
+     }
+    ],
+    [
+     {
+      "type": "tool-call",
+      "toolName": "unknown",
+      "args": {},
+      "callId": "fbe8f950-d039-4578-88b2-71767f984539"
+     }
+    ],
+    [
+     {
+      "type": "model-output",
+      "textDelta": "!"
+     },
+     {
+      "type": "status",
+      "status": "idle"
+     }
+    ],
+    [
+     {
+      "type": "model-output",
+      "textDelta": "again"
+     },
+     {
+      "type": "status",
+      "status": "idle"
+     }
+    ],
+    [
+     {
+      "type": "status",
+      "status": "idle"
+     }
+    ],
+    [],
+    [],
+    [],
+    [
+     {
+      "type": "status",
+      "status": "error",
+      "detail": "model overloaded"
+     }
+    ],
+    [
+     {
+      "type": "status",
+      "status": "error",
+      "detail": "Unknown error"
+     }
+    ],
+    [],
+    []
+   ]
+  },
+  {
+   "name": "shrinking_cumulative",
+   "ops": [
+    {
+     "op": "reset"
+    },
+    {
+     "op": "event",
+     "event": "chat",
+     "payload": {
+      "state": "delta",
+      "message": {
+       "role": "assistant",
+       "content": [
+        {
+         "type": "text",
+         "text": "abcdef"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "op": "event",
+     "event": "chat",
+     "payload": {
+      "state": "delta",
+      "message": {
+       "role": "assistant",
+       "content": [
+        {
+         "type": "text",
+         "text": "abc"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "op": "event",
+     "event": "chat",
+     "payload": {
+      "state": "delta",
+      "message": {
+       "role": "assistant",
+       "content": [
+        {
+         "type": "text",
+         "text": "abcxyz12"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "op": "event",
+     "event": "chat",
+     "payload": {
+      "state": "final",
+      "message": {
+       "role": "assistant",
+       "content": [
+        {
+         "type": "text",
+         "text": "ab"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "op": "event",
+     "event": "chat",
+     "payload": {
+      "state": "delta",
+      "message": {
+       "role": "assistant",
+       "content": [
+        {
+         "type": "text",
+         "text": "z"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "op": "reset"
+    },
+    {
+     "op": "event",
+     "event": "chat",
+     "payload": {
+      "state": "final",
+      "message": {
+       "role": "assistant",
+       "content": [
+        {
+         "type": "text",
+         "text": "fresh"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "results": [
+    [],
+    [
+     {
+      "type": "model-output",
+      "textDelta": "abcdef"
+     }
+    ],
+    [],
+    [
+     {
+      "type": "model-output",
+      "textDelta": "xyz12"
+     }
+    ],
+    [
+     {
+      "type": "status",
+      "status": "idle"
+     }
+    ],
+    [
+     {
+      "type": "model-output",
+      "textDelta": "z"
+     }
+    ],
+    [],
+    [
+     {
+      "type": "model-output",
+      "textDelta": "fresh"
+     },
+     {
+      "type": "status",
+      "status": "idle"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "status",
+   "ops": [
+    {
+     "op": "status",
+     "status": "connecting"
+    },
+    {
+     "op": "status",
+     "status": "connected"
+    },
+    {
+     "op": "status",
+     "status": "error",
+     "error": "Connection failed"
+    },
+    {
+     "op": "status",
+     "status": "error"
+    },
+    {
+     "op": "status",
+     "status": "pairing_required",
+     "error": "Device pairing required",
+     "details": {
+      "pairingRequestId": "ab-12"
+     }
+    },
+    {
+     "op": "status",
+     "status": "pairing_required"
+    },
+    {
+     "op": "status",
+     "status": "disconnected"
+    }
+   ],
+   "results": [
+    [],
+    [],
+    [
+     {
+      "type": "status",
+      "status": "error",
+      "detail": "Connection failed"
+     }
+    ],
+    [
+     {
+      "type": "status",
+      "status": "error"
+     }
+    ],
+    [
+     {
+      "type": "event",
+      "name": "openclaw-pairing-required",
+      "payload": {
+       "pairingRequestId": "ab-12",
+       "deviceId": null
+      }
+     }
+    ],
+    [
+     {
+      "type": "event",
+      "name": "openclaw-pairing-required",
+      "payload": {
+       "pairingRequestId": null,
+       "deviceId": null
+      }
+     }
+    ],
+    [
+     {
+      "type": "status",
+      "status": "stopped"
+     }
+    ]
+   ]
+  }
+ ],
+ "pipeline": [
+  {
+   "name": "turn",
+   "ops": [
+    {
+     "op": "start"
+    },
+    {
+     "op": "reset"
+    },
+    {
+     "op": "event",
+     "event": "chat",
+     "payload": {
+      "runId": "r",
+      "sessionKey": "k",
+      "seq": 1,
+      "state": "started"
+     }
+    },
+    {
+     "op": "event",
+     "event": "chat",
+     "payload": {
+      "state": "thinking",
+      "message": {
+       "role": "assistant",
+       "content": [
+        {
+         "type": "text",
+         "text": "Let me think"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "op": "event",
+     "event": "chat",
+     "payload": {
+      "state": "thinking",
+      "message": {
+       "role": "assistant",
+       "content": ""
+      }
+     }
+    },
+    {
+     "op": "event",
+     "event": "chat",
+     "payload": {
+      "state": "delta",
+      "message": {
+       "role": "assistant",
+       "content": [
+        {
+         "type": "text",
+         "text": "Hel"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "op": "event",
+     "event": "chat",
+     "payload": {
+      "state": "delta",
+      "message": {
+       "role": "assistant",
+       "content": [
+        {
+         "type": "text",
+         "text": "Hello"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "op": "event",
+     "event": "chat",
+     "payload": {
+      "state": "delta",
+      "message": {
+       "role": "assistant",
+       "content": [
+        {
+         "type": "text",
+         "text": "Hello"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "op": "event",
+     "event": "chat",
+     "payload": {
+      "state": "delta",
+      "message": {
+       "role": "assistant",
+       "content": "Hello, wor"
+      }
+     }
+    },
+    {
+     "op": "event",
+     "event": "chat",
+     "payload": {
+      "state": "delta",
+      "message": {
+       "role": "assistant",
+       "content": [
+        {
+         "type": "text",
+         "text": "Hello, "
+        },
+        {
+         "type": "image"
+        },
+        {
+         "type": "text",
+         "text": "world😀"
+        },
+        {
+         "type": "text",
+         "text": ""
+        }
+       ]
+      }
+     }
+    },
+    {
+     "op": "event",
+     "event": "chat",
+     "payload": {
+      "state": "tool",
+      "toolName": "bash",
+      "toolArgs": {
+       "cmd": "ls",
+       "n": [
+        1,
+        {
+         "a": null
+        }
+       ]
+      },
+      "toolCallId": "call-1"
+     }
+    },
+    {
+     "op": "event",
+     "event": "chat",
+     "payload": {
+      "state": "tool",
+      "toolName": "read"
+     }
+    },
+    {
+     "op": "event",
+     "event": "chat",
+     "payload": {
+      "state": "tool"
+     }
+    },
+    {
+     "op": "event",
+     "event": "chat",
+     "payload": {
+      "state": "tool",
+      "toolName": null,
+      "toolArgs": null,
+      "toolCallId": null
+     }
+    },
+    {
+     "op": "event",
+     "event": "chat",
+     "payload": {
+      "state": "final",
+      "message": {
+       "role": "assistant",
+       "content": [
+        {
+         "type": "text",
+         "text": "Hello, world😀!"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "op": "event",
+     "event": "chat",
+     "payload": {
+      "state": "final",
+      "message": {
+       "role": "assistant",
+       "content": [
+        {
+         "type": "text",
+         "text": "again"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "op": "event",
+     "event": "chat",
+     "payload": {
+      "state": "final"
+     }
+    },
+    {
+     "op": "event",
+     "event": "chat",
+     "payload": {
+      "state": "delta"
+     }
+    },
+    {
+     "op": "event",
+     "event": "chat",
+     "payload": {
+      "state": "delta",
+      "delta": "ignored delta field"
+     }
+    },
+    {
+     "op": "event",
+     "event": "chat",
+     "payload": {
+      "state": "weird"
+     }
+    },
+    {
+     "op": "event",
+     "event": "chat",
+     "payload": {
+      "state": "error",
+      "errorMessage": "model overloaded"
+     }
+    },
+    {
+     "op": "event",
+     "event": "chat",
+     "payload": {
+      "state": "error"
+     }
+    },
+    {
+     "op": "event",
+     "event": "presence",
+     "payload": {
+      "state": "delta",
+      "message": {
+       "role": "assistant",
+       "content": [
+        {
+         "type": "text",
+         "text": "not chat"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "op": "event",
+     "event": "agent",
+     "payload": {}
+    },
+    {
+     "op": "end",
+     "status": "completed"
+    }
+   ],
+   "results": [
+    [
+     {
+      "id": "hkkos25mf3lncf42i03emm4j",
+      "time": 5000,
+      "role": "agent",
+      "turn": "ha8n8ljr4a90tdb2lipg1hno",
+      "ev": {
+       "t": "turn-start"
+      }
+     }
+    ],
+    [],
+    [],
+    [],
+    [],
+    [
+     {
+      "id": "mrqbawljvn5ovb2z9x9j93n2",
+      "time": 5001,
+      "role": "agent",
+      "turn": "ha8n8ljr4a90tdb2lipg1hno",
+      "ev": {
+       "t": "text",
+       "text": "Let me think",
+       "thinking": true
+      }
+     }
+    ],
+    [],
+    [],
+    [],
+    [],
+    [
+     {
+      "id": "s06a213dpvvqu371pem5u0jw",
+      "time": 5002,
+      "role": "agent",
+      "turn": "ha8n8ljr4a90tdb2lipg1hno",
+      "ev": {
+       "t": "text",
+       "text": "Hello, world😀"
+      }
+     },
+     {
+      "id": "a0wlp5x42hcfskk4w3ini527",
+      "time": 5003,
+      "role": "agent",
+      "turn": "ha8n8ljr4a90tdb2lipg1hno",
+      "ev": {
+       "t": "tool-call-start",
+       "call": "y8popuc1m53qi90vz2znud68",
+       "name": "bash",
+       "title": "bash",
+       "description": "Running bash",
+       "args": {
+        "cmd": "ls",
+        "n": [
+         1,
+         {
+          "a": null
+         }
+        ]
+       }
+      }
+     }
+    ],
+    [
+     {
+      "id": "edbu5l2cx27o3mymst2rnqgd",
+      "time": 5004,
+      "role": "agent",
+      "turn": "ha8n8ljr4a90tdb2lipg1hno",
+      "ev": {
+       "t": "tool-call-start",
+       "call": "sxsozowbt7v5689obeqtg8xg",
+       "name": "read",
+       "title": "read",
+       "description": "Running read",
+       "args": {}
+      }
+     }
+    ],
+    [
+     {
+      "id": "sff4gzgbt5tv1279m5v4ic6t",
+      "time": 5005,
+      "role": "agent",
+      "turn": "ha8n8ljr4a90tdb2lipg1hno",
+      "ev": {
+       "t": "tool-call-start",
+       "call": "fs6wmtr4rfg39kspwl0ovkdr",
+       "name": "unknown",
+       "title": "unknown",
+       "description": "Running unknown",
+       "args": {}
+      }
+     }
+    ],
+    [
+     {
+      "id": "c78mqasqhx1hfzyfh6o2gifj",
+      "time": 5006,
+      "role": "agent",
+      "turn": "ha8n8ljr4a90tdb2lipg1hno",
+      "ev": {
+       "t": "tool-call-start",
+       "call": "c746cwxa0z25x42jz4yz1l3k",
+       "name": "unknown",
+       "title": "unknown",
+       "description": "Running unknown",
+       "args": {}
+      }
+     }
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+     {
+      "id": "c68bvx89tzu2ca4bx84xw945",
+      "time": 5007,
+      "role": "agent",
+      "turn": "ha8n8ljr4a90tdb2lipg1hno",
+      "ev": {
+       "t": "text",
+       "text": "!again"
+      }
+     },
+     {
+      "id": "chu38y5wj5g8kov3ex7i1owj",
+      "time": 5008,
+      "role": "agent",
+      "turn": "ha8n8ljr4a90tdb2lipg1hno",
+      "ev": {
+       "t": "turn-end",
+       "status": "completed"
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "name": "shrinking_cumulative",
+   "ops": [
+    {
+     "op": "start"
+    },
+    {
+     "op": "reset"
+    },
+    {
+     "op": "event",
+     "event": "chat",
+     "payload": {
+      "state": "delta",
+      "message": {
+       "role": "assistant",
+       "content": [
+        {
+         "type": "text",
+         "text": "abcdef"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "op": "event",
+     "event": "chat",
+     "payload": {
+      "state": "delta",
+      "message": {
+       "role": "assistant",
+       "content": [
+        {
+         "type": "text",
+         "text": "abc"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "op": "event",
+     "event": "chat",
+     "payload": {
+      "state": "delta",
+      "message": {
+       "role": "assistant",
+       "content": [
+        {
+         "type": "text",
+         "text": "abcxyz12"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "op": "event",
+     "event": "chat",
+     "payload": {
+      "state": "final",
+      "message": {
+       "role": "assistant",
+       "content": [
+        {
+         "type": "text",
+         "text": "ab"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "op": "event",
+     "event": "chat",
+     "payload": {
+      "state": "delta",
+      "message": {
+       "role": "assistant",
+       "content": [
+        {
+         "type": "text",
+         "text": "z"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "op": "reset"
+    },
+    {
+     "op": "event",
+     "event": "chat",
+     "payload": {
+      "state": "final",
+      "message": {
+       "role": "assistant",
+       "content": [
+        {
+         "type": "text",
+         "text": "fresh"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "op": "end",
+     "status": "completed"
+    }
+   ],
+   "results": [
+    [
+     {
+      "id": "ilheksc2entsghsiav8tmanh",
+      "time": 5000,
+      "role": "agent",
+      "turn": "uofzx1b9i2rshdz0ivyf21ta",
+      "ev": {
+       "t": "turn-start"
+      }
+     }
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+     {
+      "id": "ol9rgvv857etakflsnabawos",
+      "time": 5001,
+      "role": "agent",
+      "turn": "uofzx1b9i2rshdz0ivyf21ta",
+      "ev": {
+       "t": "text",
+       "text": "abcdefxyz12zfresh"
+      }
+     },
+     {
+      "id": "shgmyh5xxbcwayab3n1s3x1e",
+      "time": 5002,
+      "role": "agent",
+      "turn": "uofzx1b9i2rshdz0ivyf21ta",
+      "ev": {
+       "t": "turn-end",
+       "status": "completed"
+      }
+     }
+    ]
+   ]
+  }
+ ],
+ "socket": [
+  {
+   "name": "happy_path",
+   "config": {
+    "token": "cfg-token"
+   },
+   "script": {
+    "challenge": {
+     "type": "event",
+     "event": "connect.challenge",
+     "payload": {
+      "nonce": "nonce-0123456789"
+     }
+    },
+    "responses": {
+     "connect": [
+      {
+       "ok": true,
+       "payload": {
+        "server": {
+         "host": "gw-host"
+        },
+        "snapshot": {
+         "sessionDefaults": {
+          "mainSessionKey": "agent:main:main"
+         }
+        },
+        "auth": {
+         "deviceToken": "dev-tok",
+         "role": "operator"
+        }
+       }
+      }
+     ],
+     "sessions.list": [
+      {
+       "ok": true,
+       "payload": {
+        "sessions": [
+         {
+          "key": "agent:main:main",
+          "kind": "direct",
+          "updatedAt": 1
+         }
+        ]
+       }
+      },
+      {
+       "ok": true,
+       "payload": {}
+      }
+     ],
+     "agents.list": [
+      {
+       "ok": false,
+       "error": {
+        "code": "UNKNOWN_METHOD",
+        "message": "no agents"
+       }
+      }
+     ],
+     "chat.history": [
+      {
+       "ok": true,
+       "payload": {
+        "sessionKey": "k",
+        "messages": [
+         {
+          "role": "user",
+          "content": "hi"
+         }
+        ]
+       }
+      }
+     ],
+     "chat.send": [
+      {
+       "ok": true,
+       "payload": {
+        "runId": "run-1",
+        "status": "started"
+       }
+      }
+     ],
+     "chat.abort": [
+      {
+       "ok": true
+      }
+     ],
+     "health": [
+      {
+       "ok": true,
+       "payload": {
+        "ok": true
+       }
+      }
+     ],
+     "custom": [
+      {
+       "ok": false,
+       "error": {
+        "code": "BAD",
+        "message": "nope"
+       }
+      }
+     ],
+     "weird": [
+      {
+       "ok": false
+      }
+     ]
+    },
+    "after": {
+     "chat.send": [
+      [
+       {
+        "type": "event",
+        "event": "chat",
+        "seq": 1,
+        "payload": {
+         "runId": "run-1",
+         "sessionKey": "agent:main:main",
+         "seq": 1,
+         "state": "delta",
+         "message": {
+          "role": "assistant",
+          "content": [
+           {
+            "type": "text",
+            "text": "Hi"
+           }
+          ]
+         }
+        }
+       },
+       {
+        "type": "event",
+        "event": "chat",
+        "payloadJSON": "{\"state\":\"final\",\"message\":{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"Hi!\"}]}}"
+       },
+       {
+        "type": "event",
+        "event": "tick",
+        "payload": null,
+        "payloadJSON": "{\"n\":1}"
+       },
+       {
+        "type": "event",
+        "event": "tick",
+        "payload": 0,
+        "payloadJSON": "not json"
+       },
+       {
+        "type": "event",
+        "event": "connect.challenge",
+        "payload": {
+         "nonce": "again"
+        }
+       },
+       "not json at all",
+       {
+        "type": "res",
+        "id": "unknown-id",
+        "ok": true
+       },
+       {
+        "type": "other"
+       }
+      ]
+     ]
+    }
+   },
+   "ops": [
+    [
+     "listSessions",
+     5
+    ],
+    [
+     "listSessions"
+    ],
+    [
+     "listAgents"
+    ],
+    [
+     "getHistory",
+     "agent:main:main"
+    ],
+    [
+     "sendMessage",
+     "agent:main:main",
+     "hello"
+    ],
+    [
+     "abortRun",
+     "agent:main:main"
+    ],
+    [
+     "abortRun",
+     "agent:main:main",
+     "run-1"
+    ],
+    [
+     "healthCheck"
+    ],
+    [
+     "request",
+     "custom",
+     {
+      "a": 1
+     }
+    ],
+    [
+     "request",
+     "weird"
+    ]
+   ],
+   "statuses": [
+    [
+     "disconnected",
+     null,
+     null
+    ],
+    [
+     "connecting",
+     null,
+     null
+    ],
+    [
+     "connected",
+     null,
+     null
+    ],
+    [
+     "disconnected",
+     null,
+     null
+    ]
+   ],
+   "events": [
+    [
+     "chat",
+     {
+      "runId": "run-1",
+      "sessionKey": "agent:main:main",
+      "seq": 1,
+      "state": "delta",
+      "message": {
+       "role": "assistant",
+       "content": [
+        {
+         "type": "text",
+         "text": "Hi"
+        }
+       ]
+      }
+     }
+    ],
+    [
+     "chat",
+     {
+      "state": "final",
+      "message": {
+       "role": "assistant",
+       "content": [
+        {
+         "type": "text",
+         "text": "Hi!"
+        }
+       ]
+      }
+     }
+    ],
+    [
+     "tick",
+     {
+      "n": 1
+     }
+    ],
+    [
+     "tick",
+     0
+    ],
+    [
+     "connect.challenge",
+     {
+      "nonce": "again"
+     }
+    ]
+   ],
+   "results": [
+    {
+     "ok": [
+      {
+       "key": "agent:main:main",
+       "kind": "direct",
+       "updatedAt": 1
+      }
+     ]
+    },
+    {
+     "ok": []
+    },
+    {
+     "ok": []
+    },
+    {
+     "ok": [
+      {
+       "role": "user",
+       "content": "hi"
+      }
+     ]
+    },
+    {
+     "ok": {
+      "runId": "run-1",
+      "status": "started"
+     }
+    },
+    {
+     "ok": null
+    },
+    {
+     "ok": null
+    },
+    {
+     "ok": true
+    },
+    {
+     "err": "BAD: nope"
+    },
+    {
+     "err": "ERROR: Request failed"
+    }
+   ],
+   "frames": [
+    {
+     "type": "req",
+     "id": "315d893c-df28-41a2-b3bb-987142fec4ab",
+     "method": "connect",
+     "params": {
+      "minProtocol": 3,
+      "maxProtocol": 3,
+      "client": {
+       "id": "node-host",
+       "displayName": "Happy CLI",
+       "version": "1.0.0",
+       "platform": "linux",
+       "mode": "backend"
+      },
+      "role": "operator",
+      "scopes": [
+       "operator.admin",
+       "operator.approvals",
+       "operator.pairing"
+      ],
+      "device": {
+       "id": "65b60673d6ed884bf01c2c222d82ada0740f29ac3355d6a925c81f17f47a27b8",
+       "publicKey": "ebVWLo_mVPlAeLES6KmLp5AfhTrmlb7X4OORC60ElmQ",
+       "signature": "em332d8zw8OA5LI81ZB4wgVMvkkF3a6eEh25ohbr4sBtYE0Tnuqcf5AzK7BitC1AKL_g6Mi-4z2xT3YhxvHfCQ",
+       "signedAt": 1796586753062,
+       "nonce": "nonce-0123456789"
+      },
+      "auth": {
+       "token": "cfg-token"
+      }
+     }
+    },
+    {
+     "type": "req",
+     "id": "a4c09d1c-6ab1-4d72-b732-4223666f52d4",
+     "method": "sessions.list",
+     "params": {
+      "includeGlobal": true,
+      "includeUnknown": false,
+      "limit": 5
+     }
+    },
+    {
+     "type": "req",
+     "id": "f229686d-cf3a-40de-a579-bb8994f9ce68",
+     "method": "sessions.list",
+     "params": {
+      "includeGlobal": true,
+      "includeUnknown": false
+     }
+    },
+    {
+     "type": "req",
+     "id": "08dd7b90-5f40-4223-b6bb-ad26e49ca7cc",
+     "method": "agents.list"
+    },
+    {
+     "type": "req",
+     "id": "3034915e-fff5-45fc-83dc-6c7cba2f2987",
+     "method": "chat.history",
+     "params": {
+      "sessionKey": "agent:main:main"
+     }
+    },
+    {
+     "type": "req",
+     "id": "f4188a78-d72a-49e0-8c98-e375174a770f",
+     "method": "chat.send",
+     "params": {
+      "sessionKey": "agent:main:main",
+      "message": "hello",
+      "thinking": "low",
+      "timeoutMs": 30000,
+      "idempotencyKey": "ea0c2928-62b2-4de7-be23-a6032624c2ca"
+     }
+    },
+    {
+     "type": "req",
+     "id": "8dc572a8-c5fb-456b-bde8-e66e112357e5",
+     "method": "chat.abort",
+     "params": {
+      "sessionKey": "agent:main:main"
+     }
+    },
+    {
+     "type": "req",
+     "id": "118f85a6-83e9-4657-a183-7a77d0697ef8",
+     "method": "chat.abort",
+     "params": {
+      "sessionKey": "agent:main:main",
+      "runId": "run-1"
+     }
+    },
+    {
+     "type": "req",
+     "id": "343659cc-deaa-4505-9082-d060fc5cbada",
+     "method": "health"
+    },
+    {
+     "type": "req",
+     "id": "6e2a96a2-3df1-479e-9e2e-d5eee8001c5e",
+     "method": "custom",
+     "params": {
+      "a": 1
+     }
+    },
+    {
+     "type": "req",
+     "id": "fb1d5af5-5054-42d2-8fce-33246a60e3b8",
+     "method": "weird"
+    }
+   ],
+   "logs": [
+    "Connecting to gateway: <url>",
+    "WebSocket opened, waiting for challenge...",
+    "Received challenge nonce: nonce-01...",
+    "Using device ID: 65b60673d6ed884b...",
+    "Storing device auth token",
+    "Connected! Server: gw-host, Main session: agent:main:main",
+    "Invalid JSON: not json at all"
+   ],
+   "state": {
+    "connected": true,
+    "mainSessionKey": "agent:main:main",
+    "serverHost": "gw-host",
+    "deviceId": "65b60673d6ed884bf01c2c222d82ada0740f29ac3355d6a925c81f17f47a27b8",
+    "pairingRequestId": null
+   },
+   "tokenFile": {
+    "token": "dev-tok",
+    "role": "operator",
+    "scopes": [
+     "operator.admin",
+     "operator.approvals",
+     "operator.pairing"
+    ],
+    "createdAtMs": 1796586753070
+   }
+  },
+  {
+   "name": "stored_token",
+   "config": {},
+   "storedToken": {
+    "token": "stored-tok",
+    "role": "operator",
+    "scopes": [
+     "operator.admin"
+    ],
+    "createdAtMs": 1
+   },
+   "script": {
+    "challenge": {
+     "type": "event",
+     "event": "connect.challenge",
+     "payload": {
+      "nonce": "nonce-0123456789"
+     }
+    },
+    "responses": {
+     "connect": [
+      {
+       "ok": true,
+       "payload": {
+        "snapshot": {
+         "sessionDefaults": {
+          "mainSessionKey": "m"
+         }
+        },
+        "auth": {
+         "deviceToken": "new-tok",
+         "role": "admin",
+         "scopes": [
+          "x"
+         ]
+        }
+       }
+      }
+     ],
+     "health": [
+      {
+       "ok": true,
+       "payload": {}
+      }
+     ]
+    },
+    "after": {}
+   },
+   "ops": [
+    [
+     "healthCheck"
+    ]
+   ],
+   "statuses": [
+    [
+     "disconnected",
+     null,
+     null
+    ],
+    [
+     "connecting",
+     null,
+     null
+    ],
+    [
+     "connected",
+     null,
+     null
+    ],
+    [
+     "disconnected",
+     null,
+     null
+    ]
+   ],
+   "events": [],
+   "results": [
+    {
+     "ok": true
+    }
+   ],
+   "frames": [
+    {
+     "type": "req",
+     "id": "1c342ae1-21ce-45d8-a6f0-4fc9f1bc6dc2",
+     "method": "connect",
+     "params": {
+      "minProtocol": 3,
+      "maxProtocol": 3,
+      "client": {
+       "id": "node-host",
+       "displayName": "Happy CLI",
+       "version": "1.0.0",
+       "platform": "linux",
+       "mode": "backend"
+      },
+      "role": "operator",
+      "scopes": [
+       "operator.admin",
+       "operator.approvals",
+       "operator.pairing"
+      ],
+      "device": {
+       "id": "65b60673d6ed884bf01c2c222d82ada0740f29ac3355d6a925c81f17f47a27b8",
+       "publicKey": "ebVWLo_mVPlAeLES6KmLp5AfhTrmlb7X4OORC60ElmQ",
+       "signature": "CIkJJQCKfiAE5WKe4zsknn4hN47ZUxTJZkw0kx8MaMyaaywIvSosNMjj3I7_8c55yzvZpwmjrWldwJzmNmzaBQ",
+       "signedAt": 1796586753404,
+       "nonce": "nonce-0123456789"
+      },
+      "auth": {
+       "token": "stored-tok"
+      }
+     }
+    },
+    {
+     "type": "req",
+     "id": "ec8e9878-5ac4-42dd-a5d8-d55669ac2157",
+     "method": "health"
+    }
+   ],
+   "logs": [
+    "Connecting to gateway: <url>",
+    "WebSocket opened, waiting for challenge...",
+    "Received challenge nonce: nonce-01...",
+    "Using device ID: 65b60673d6ed884b...",
+    "Storing device auth token",
+    "Connected! Server: null, Main session: m"
+   ],
+   "state": {
+    "connected": true,
+    "mainSessionKey": "m",
+    "serverHost": null,
+    "deviceId": "65b60673d6ed884bf01c2c222d82ada0740f29ac3355d6a925c81f17f47a27b8",
+    "pairingRequestId": null
+   },
+   "tokenFile": {
+    "token": "new-tok",
+    "role": "admin",
+    "scopes": [
+     "x"
+    ],
+    "createdAtMs": 1796586753408
+   }
+  },
+  {
+   "name": "password",
+   "config": {
+    "password": "pw"
+   },
+   "script": {
+    "challenge": {
+     "type": "event",
+     "event": "connect.challenge",
+     "payload": {
+      "nonce": "nonce-0123456789"
+     }
+    },
+    "responses": {
+     "connect": [
+      {
+       "ok": true,
+       "payload": {}
+      }
+     ],
+     "health": [
+      {
+       "ok": true,
+       "payload": {
+        "ok": false
+       }
+      }
+     ]
+    },
+    "after": {}
+   },
+   "ops": [
+    [
+     "healthCheck"
+    ],
+    [
+     "listSessions"
+    ]
+   ],
+   "statuses": [
+    [
+     "disconnected",
+     null,
+     null
+    ],
+    [
+     "connecting",
+     null,
+     null
+    ],
+    [
+     "connected",
+     null,
+     null
+    ],
+    [
+     "disconnected",
+     null,
+     null
+    ]
+   ],
+   "events": [],
+   "results": [
+    {
+     "ok": false
+    },
+    {
+     "ok": []
+    }
+   ],
+   "frames": [
+    {
+     "type": "req",
+     "id": "fcaaacf6-f13a-46fe-bd92-38092a97c7e9",
+     "method": "connect",
+     "params": {
+      "minProtocol": 3,
+      "maxProtocol": 3,
+      "client": {
+       "id": "node-host",
+       "displayName": "Happy CLI",
+       "version": "1.0.0",
+       "platform": "linux",
+       "mode": "backend"
+      },
+      "role": "operator",
+      "scopes": [
+       "operator.admin",
+       "operator.approvals",
+       "operator.pairing"
+      ],
+      "device": {
+       "id": "65b60673d6ed884bf01c2c222d82ada0740f29ac3355d6a925c81f17f47a27b8",
+       "publicKey": "ebVWLo_mVPlAeLES6KmLp5AfhTrmlb7X4OORC60ElmQ",
+       "signature": "IBWd4wWTyGWkMxVVhb7qG6E_VKkj0ZefCueX8XoCiN2QGhm4BovD2538BoqQUXKzjCmNPzcxTSW14b_NA0I9Dg",
+       "signedAt": 1796586753721,
+       "nonce": "nonce-0123456789"
+      },
+      "auth": {
+       "password": "pw"
+      }
+     }
+    },
+    {
+     "type": "req",
+     "id": "3435f02f-ac83-4352-8e0a-1f309614009f",
+     "method": "health"
+    },
+    {
+     "type": "req",
+     "id": "a025309b-6775-4c9c-bacc-9ef0b6fda590",
+     "method": "sessions.list",
+     "params": {
+      "includeGlobal": true,
+      "includeUnknown": false
+     }
+    }
+   ],
+   "logs": [
+    "Connecting to gateway: <url>",
+    "WebSocket opened, waiting for challenge...",
+    "Received challenge nonce: nonce-01...",
+    "Using device ID: 65b60673d6ed884b...",
+    "Connected! Server: null, Main session: null"
+   ],
+   "state": {
+    "connected": true,
+    "mainSessionKey": null,
+    "serverHost": null,
+    "deviceId": "65b60673d6ed884bf01c2c222d82ada0740f29ac3355d6a925c81f17f47a27b8",
+    "pairingRequestId": null
+   },
+   "tokenFile": null
+  },
+  {
+   "name": "token_beats_password",
+   "config": {
+    "token": "t",
+    "password": "pw"
+   },
+   "script": {
+    "challenge": {
+     "type": "event",
+     "event": "connect.challenge",
+     "payload": {
+      "nonce": "nonce-0123456789"
+     }
+    },
+    "responses": {
+     "connect": [
+      {
+       "ok": true,
+       "payload": {
+        "snapshot": {
+         "sessionDefaults": {
+          "mainSessionKey": "m"
+         }
+        }
+       }
+      }
+     ],
+     "health": [
+      {
+       "ok": true
+      }
+     ]
+    },
+    "after": {}
+   },
+   "ops": [
+    [
+     "healthCheck"
+    ]
+   ],
+   "statuses": [
+    [
+     "disconnected",
+     null,
+     null
+    ],
+    [
+     "connecting",
+     null,
+     null
+    ],
+    [
+     "connected",
+     null,
+     null
+    ],
+    [
+     "disconnected",
+     null,
+     null
+    ]
+   ],
+   "events": [],
+   "results": [
+    {
+     "ok": false
+    }
+   ],
+   "frames": [
+    {
+     "type": "req",
+     "id": "169b7485-e193-4925-92bb-7b4e8e16f5d9",
+     "method": "connect",
+     "params": {
+      "minProtocol": 3,
+      "maxProtocol": 3,
+      "client": {
+       "id": "node-host",
+       "displayName": "Happy CLI",
+       "version": "1.0.0",
+       "platform": "linux",
+       "mode": "backend"
+      },
+      "role": "operator",
+      "scopes": [
+       "operator.admin",
+       "operator.approvals",
+       "operator.pairing"
+      ],
+      "device": {
+       "id": "65b60673d6ed884bf01c2c222d82ada0740f29ac3355d6a925c81f17f47a27b8",
+       "publicKey": "ebVWLo_mVPlAeLES6KmLp5AfhTrmlb7X4OORC60ElmQ",
+       "signature": "e0AjEZW1gA27gJTZoDjp_8mPb4TfcpRiG4n1Ggs5YCtBofcQ9_G10vfkL73J3Tz2zC4_Ye18EKoHrl-1C0mjAg",
+       "signedAt": 1796586754052,
+       "nonce": "nonce-0123456789"
+      },
+      "auth": {
+       "token": "t"
+      }
+     }
+    },
+    {
+     "type": "req",
+     "id": "9150330e-5b4a-4168-af20-3e874ef3972b",
+     "method": "health"
+    }
+   ],
+   "logs": [
+    "Connecting to gateway: <url>",
+    "WebSocket opened, waiting for challenge...",
+    "Received challenge nonce: nonce-01...",
+    "Using device ID: 65b60673d6ed884b...",
+    "Connected! Server: null, Main session: m"
+   ],
+   "state": {
+    "connected": true,
+    "mainSessionKey": "m",
+    "serverHost": null,
+    "deviceId": "65b60673d6ed884bf01c2c222d82ada0740f29ac3355d6a925c81f17f47a27b8",
+    "pairingRequestId": null
+   },
+   "tokenFile": null
+  },
+  {
+   "name": "not_paired",
+   "config": {
+    "token": "t"
+   },
+   "script": {
+    "challenge": {
+     "type": "event",
+     "event": "connect.challenge",
+     "payload": {
+      "nonce": "nonce-0123456789"
+     }
+    },
+    "responses": {
+     "connect": [
+      {
+       "ok": false,
+       "error": {
+        "code": "NOT_PAIRED",
+        "message": "pairing required {\"requestId\":\"0a1b-2c3d\"}"
+       }
+      }
+     ]
+    },
+    "after": {}
+   },
+   "ops": [
+    [
+     "healthCheck"
+    ],
+    [
+     "listSessions"
+    ]
+   ],
+   "statuses": [
+    [
+     "disconnected",
+     null,
+     null
+    ],
+    [
+     "connecting",
+     null,
+     null
+    ],
+    [
+     "pairing_required",
+     "Device pairing required",
+     "0a1b-2c3d"
+    ],
+    [
+     "disconnected",
+     null,
+     null
+    ]
+   ],
+   "events": [],
+   "results": [
+    {
+     "ok": false
+    },
+    {
+     "err": "Not connected to gateway"
+    }
+   ],
+   "frames": [
+    {
+     "type": "req",
+     "id": "c11bf03b-ddd8-493a-bb05-490284e5fb1e",
+     "method": "connect",
+     "params": {
+      "minProtocol": 3,
+      "maxProtocol": 3,
+      "client": {
+       "id": "node-host",
+       "displayName": "Happy CLI",
+       "version": "1.0.0",
+       "platform": "linux",
+       "mode": "backend"
+      },
+      "role": "operator",
+      "scopes": [
+       "operator.admin",
+       "operator.approvals",
+       "operator.pairing"
+      ],
+      "device": {
+       "id": "65b60673d6ed884bf01c2c222d82ada0740f29ac3355d6a925c81f17f47a27b8",
+       "publicKey": "ebVWLo_mVPlAeLES6KmLp5AfhTrmlb7X4OORC60ElmQ",
+       "signature": "r3tWPUi_76gXPJeHTk2IwwtgOUsXGbqs68BVADScYB8QPnMwwW0wlk3SQ-JVRLl-2GQzR1ctNXzRWd8pue7PAQ",
+       "signedAt": 1796586754373,
+       "nonce": "nonce-0123456789"
+      },
+      "auth": {
+       "token": "t"
+      }
+     }
+    }
+   ],
+   "logs": [
+    "Connecting to gateway: <url>",
+    "WebSocket opened, waiting for challenge...",
+    "Received challenge nonce: nonce-01...",
+    "Using device ID: 65b60673d6ed884b...",
+    "Connect failed: NOT_PAIRED: pairing required {\"requestId\":\"0a1b-2c3d\"}"
+   ],
+   "state": {
+    "connected": false,
+    "mainSessionKey": null,
+    "serverHost": null,
+    "deviceId": "65b60673d6ed884bf01c2c222d82ada0740f29ac3355d6a925c81f17f47a27b8",
+    "pairingRequestId": "0a1b-2c3d"
+   },
+   "tokenFile": null
+  },
+  {
+   "name": "no_nonce",
+   "config": {
+    "token": "t"
+   },
+   "script": {
+    "challenge": {
+     "type": "event",
+     "event": "connect.challenge",
+     "payload": {}
+    },
+    "responses": {},
+    "after": {}
+   },
+   "ops": [],
+   "statuses": [
+    [
+     "disconnected",
+     null,
+     null
+    ],
+    [
+     "connecting",
+     null,
+     null
+    ],
+    [
+     "error",
+     "Gateway challenge missing nonce",
+     null
+    ],
+    [
+     "disconnected",
+     null,
+     null
+    ]
+   ],
+   "events": [],
+   "results": [],
+   "frames": [],
+   "logs": [
+    "Connecting to gateway: <url>",
+    "WebSocket opened, waiting for challenge...",
+    "Gateway sent challenge without nonce — unsupported protocol"
+   ],
+   "state": {
+    "connected": false,
+    "mainSessionKey": null,
+    "serverHost": null,
+    "deviceId": null,
+    "pairingRequestId": null
+   },
+   "tokenFile": null
+  },
+  {
+   "name": "connect_error",
+   "config": {
+    "token": "t"
+   },
+   "script": {
+    "challenge": {
+     "type": "event",
+     "event": "connect.challenge",
+     "payload": {
+      "nonce": "nonce-0123456789"
+     }
+    },
+    "responses": {
+     "connect": [
+      {
+       "ok": false,
+       "error": {
+        "code": "AUTH_FAILED",
+        "message": "bad token"
+       }
+      }
+     ]
+    },
+    "after": {}
+   },
+   "ops": [
+    [
+     "healthCheck"
+    ]
+   ],
+   "statuses": [
+    [
+     "disconnected",
+     null,
+     null
+    ],
+    [
+     "connecting",
+     null,
+     null
+    ],
+    [
+     "error",
+     "AUTH_FAILED: bad token",
+     null
+    ],
+    [
+     "disconnected",
+     null,
+     null
+    ],
+    [
+     "disconnected",
+     null,
+     null
+    ]
+   ],
+   "events": [],
+   "results": [
+    {
+     "ok": false
+    }
+   ],
+   "frames": [
+    {
+     "type": "req",
+     "id": "e1d9738d-f086-40c9-8904-e45b5c2b09e8",
+     "method": "connect",
+     "params": {
+      "minProtocol": 3,
+      "maxProtocol": 3,
+      "client": {
+       "id": "node-host",
+       "displayName": "Happy CLI",
+       "version": "1.0.0",
+       "platform": "linux",
+       "mode": "backend"
+      },
+      "role": "operator",
+      "scopes": [
+       "operator.admin",
+       "operator.approvals",
+       "operator.pairing"
+      ],
+      "device": {
+       "id": "65b60673d6ed884bf01c2c222d82ada0740f29ac3355d6a925c81f17f47a27b8",
+       "publicKey": "ebVWLo_mVPlAeLES6KmLp5AfhTrmlb7X4OORC60ElmQ",
+       "signature": "BmN5oU37_yuLsfe0ZcVjj_i9gFdt_-TPkeuIAcwbbgpQ2zp7WYDYsGzeigxVK92-wVOgfwTZnE0YDNjTnq7rDQ",
+       "signedAt": 1796586755010,
+       "nonce": "nonce-0123456789"
+      },
+      "auth": {
+       "token": "t"
+      }
+     }
+    }
+   ],
+   "logs": [
+    "Connecting to gateway: <url>",
+    "WebSocket opened, waiting for challenge...",
+    "Received challenge nonce: nonce-01...",
+    "Using device ID: 65b60673d6ed884b...",
+    "Connect failed: AUTH_FAILED: bad token"
+   ],
+   "state": {
+    "connected": false,
+    "mainSessionKey": null,
+    "serverHost": null,
+    "deviceId": "65b60673d6ed884bf01c2c222d82ada0740f29ac3355d6a925c81f17f47a27b8",
+    "pairingRequestId": null
+   },
+   "tokenFile": null
+  },
+  {
+   "name": "payload_json_challenge",
+   "config": {
+    "token": "t"
+   },
+   "script": {
+    "challenge": {
+     "type": "event",
+     "event": "connect.challenge",
+     "payloadJSON": "{\"nonce\":\"pj-nonce\"}"
+    },
+    "responses": {
+     "connect": [
+      {
+       "ok": true,
+       "payload": {
+        "server": {
+         "host": "gw-host"
+        },
+        "snapshot": {
+         "sessionDefaults": {
+          "mainSessionKey": "agent:main:main"
+         }
+        },
+        "auth": {
+         "deviceToken": "dev-tok",
+         "role": "operator"
+        }
+       }
+      }
+     ]
+    },
+    "after": {}
+   },
+   "ops": [],
+   "statuses": [
+    [
+     "disconnected",
+     null,
+     null
+    ],
+    [
+     "connecting",
+     null,
+     null
+    ],
+    [
+     "connected",
+     null,
+     null
+    ],
+    [
+     "disconnected",
+     null,
+     null
+    ]
+   ],
+   "events": [],
+   "results": [],
+   "frames": [
+    {
+     "type": "req",
+     "id": "8236b516-0289-4703-953c-a43470bf882f",
+     "method": "connect",
+     "params": {
+      "minProtocol": 3,
+      "maxProtocol": 3,
+      "client": {
+       "id": "node-host",
+       "displayName": "Happy CLI",
+       "version": "1.0.0",
+       "platform": "linux",
+       "mode": "backend"
+      },
+      "role": "operator",
+      "scopes": [
+       "operator.admin",
+       "operator.approvals",
+       "operator.pairing"
+      ],
+      "device": {
+       "id": "65b60673d6ed884bf01c2c222d82ada0740f29ac3355d6a925c81f17f47a27b8",
+       "publicKey": "ebVWLo_mVPlAeLES6KmLp5AfhTrmlb7X4OORC60ElmQ",
+       "signature": "zQoeLNMSikgn1CRAHXQpcSTVtOw1P9OKSfI5MkF_HtlDS_rMzZa7Y3jBRZ0Vo3teGuANURGtzZtkcTWoycy1AQ",
+       "signedAt": 1796586755324,
+       "nonce": "pj-nonce"
+      },
+      "auth": {
+       "token": "t"
+      }
+     }
+    }
+   ],
+   "logs": [
+    "Connecting to gateway: <url>",
+    "WebSocket opened, waiting for challenge...",
+    "Received challenge nonce: pj-nonce...",
+    "Using device ID: 65b60673d6ed884b...",
+    "Storing device auth token",
+    "Connected! Server: gw-host, Main session: agent:main:main"
+   ],
+   "state": {
+    "connected": true,
+    "mainSessionKey": "agent:main:main",
+    "serverHost": "gw-host",
+    "deviceId": "65b60673d6ed884bf01c2c222d82ada0740f29ac3355d6a925c81f17f47a27b8",
+    "pairingRequestId": null
+   },
+   "tokenFile": {
+    "token": "dev-tok",
+    "role": "operator",
+    "scopes": [
+     "operator.admin",
+     "operator.approvals",
+     "operator.pairing"
+    ],
+    "createdAtMs": 1796586755326
+   }
+  }
+ ],
+ "backend": [
+  {
+   "name": "two_turns",
+   "config": {
+    "token": "t"
+   },
+   "script": {
+    "challenge": {
+     "type": "event",
+     "event": "connect.challenge",
+     "payload": {
+      "nonce": "nonce-0123456789"
+     }
+    },
+    "responses": {
+     "connect": [
+      {
+       "ok": true,
+       "payload": {
+        "server": {
+         "host": "gw-host"
+        },
+        "snapshot": {
+         "sessionDefaults": {
+          "mainSessionKey": "agent:main:main"
+         }
+        },
+        "auth": {
+         "deviceToken": "dev-tok",
+         "role": "operator"
+        }
+       }
+      }
+     ],
+     "chat.send": [
+      {
+       "ok": true,
+       "payload": {
+        "runId": "run-1",
+        "status": "started"
+       }
+      },
+      {
+       "ok": true,
+       "payload": {
+        "status": "ok"
+       }
+      }
+     ],
+     "chat.abort": [
+      {
+       "ok": true
+      }
+     ]
+    },
+    "after": {
+     "chat.send": [
+      [
+       {
+        "type": "event",
+        "event": "chat",
+        "seq": 1,
+        "payload": {
+         "runId": "run-1",
+         "sessionKey": "agent:main:main",
+         "seq": 1,
+         "state": "started"
+        }
+       },
+       {
+        "type": "event",
+        "event": "chat",
+        "seq": 1,
+        "payload": {
+         "runId": "run-1",
+         "sessionKey": "agent:main:main",
+         "seq": 1,
+         "state": "thinking",
+         "message": {
+          "role": "assistant",
+          "content": [
+           {
+            "type": "text",
+            "text": "hmm"
+           }
+          ]
+         }
+        }
+       },
+       {
+        "type": "event",
+        "event": "chat",
+        "seq": 1,
+        "payload": {
+         "runId": "run-1",
+         "sessionKey": "agent:main:main",
+         "seq": 1,
+         "state": "delta",
+         "message": {
+          "role": "assistant",
+          "content": [
+           {
+            "type": "text",
+            "text": "Hel"
+           }
+          ]
+         }
+        }
+       },
+       {
+        "type": "event",
+        "event": "chat",
+        "seq": 1,
+        "payload": {
+         "runId": "run-1",
+         "sessionKey": "agent:main:main",
+         "seq": 1,
+         "state": "delta",
+         "message": {
+          "role": "assistant",
+          "content": [
+           {
+            "type": "text",
+            "text": "Hello"
+           }
+          ]
+         }
+        }
+       },
+       {
+        "type": "event",
+        "event": "chat",
+        "seq": 1,
+        "payload": {
+         "runId": "run-1",
+         "sessionKey": "agent:main:main",
+         "seq": 1,
+         "state": "tool",
+         "toolName": "bash",
+         "toolArgs": {
+          "cmd": "ls"
+         },
+         "toolCallId": "tc-1"
+        }
+       },
+       {
+        "type": "event",
+        "event": "chat",
+        "seq": 1,
+        "payload": {
+         "runId": "run-1",
+         "sessionKey": "agent:main:main",
+         "seq": 1,
+         "state": "tool"
+        }
+       },
+       {
+        "type": "event",
+        "event": "chat",
+        "seq": 1,
+        "payload": {
+         "runId": "run-1",
+         "sessionKey": "agent:main:main",
+         "seq": 1,
+         "state": "delta",
+         "message": {
+          "role": "assistant",
+          "content": [
+           {
+            "type": "text",
+            "text": "Hello there"
+           }
+          ]
+         }
+        }
+       },
+       {
+        "type": "event",
+        "event": "chat",
+        "seq": 1,
+        "payload": {
+         "runId": "run-1",
+         "sessionKey": "agent:main:main",
+         "seq": 1,
+         "state": "final",
+         "message": {
+          "role": "assistant",
+          "content": [
+           {
+            "type": "text",
+            "text": "Hello there!"
+           }
+          ]
+         }
+        }
+       }
+      ],
+      [
+       {
+        "type": "event",
+        "event": "chat",
+        "seq": 1,
+        "payload": {
+         "runId": "run-1",
+         "sessionKey": "agent:main:main",
+         "seq": 1,
+         "state": "delta",
+         "message": {
+          "role": "assistant",
+          "content": [
+           {
+            "type": "text",
+            "text": "partial"
+           }
+          ]
+         }
+        }
+       },
+       {
+        "type": "event",
+        "event": "chat",
+        "seq": 1,
+        "payload": {
+         "runId": "run-1",
+         "sessionKey": "agent:main:main",
+         "seq": 1,
+         "state": "error",
+         "errorMessage": "rate limited"
+        }
+       }
+      ]
+     ]
+    }
+   },
+   "ops": [
+    [
+     "start"
+    ],
+    [
+     "prompt",
+     "hi"
+    ],
+    [
+     "wait"
+    ],
+    [
+     "prompt",
+     "again"
+    ],
+    [
+     "wait"
+    ],
+    [
+     "cancel"
+    ],
+    [
+     "wait"
+    ]
+   ],
+   "results": [
+    {
+     "ok": {
+      "sessionId": "agent:main:main"
+     }
+    },
+    {
+     "ok": null
+    },
+    {
+     "ok": null
+    },
+    {
+     "ok": null
+    },
+    {
+     "err": "rate limited"
+    },
+    {
+     "ok": null
+    },
+    {
+     "err": "rate limited"
+    }
+   ],
+   "messages": [
+    {
+     "type": "status",
+     "status": "running"
+    },
+    {
+     "type": "status",
+     "status": "running"
+    },
+    {
+     "type": "event",
+     "name": "thinking",
+     "payload": {
+      "text": "hmm",
+      "streaming": true
+     }
+    },
+    {
+     "type": "model-output",
+     "textDelta": "Hel"
+    },
+    {
+     "type": "model-output",
+     "textDelta": "lo"
+    },
+    {
+     "type": "tool-call",
+     "toolName": "bash",
+     "args": {
+      "cmd": "ls"
+     },
+     "callId": "tc-1"
+    },
+    {
+     "type": "tool-call",
+     "toolName": "unknown",
+     "args": {},
+     "callId": "14825208-15ad-4065-8887-2ef954fc06fb"
+    },
+    {
+     "type": "model-output",
+     "textDelta": " there"
+    },
+    {
+     "type": "model-output",
+     "textDelta": "!"
+    },
+    {
+     "type": "status",
+     "status": "idle"
+    },
+    {
+     "type": "status",
+     "status": "running"
+    },
+    {
+     "type": "model-output",
+     "textDelta": "partial"
+    },
+    {
+     "type": "status",
+     "status": "error",
+     "detail": "rate limited"
+    },
+    {
+     "type": "status",
+     "status": "stopped"
+    }
+   ],
+   "frames": [
+    {
+     "type": "req",
+     "id": "4eb3d471-65ab-4a27-9b44-d7023f013795",
+     "method": "connect",
+     "params": {
+      "minProtocol": 3,
+      "maxProtocol": 3,
+      "client": {
+       "id": "node-host",
+       "displayName": "Happy CLI",
+       "version": "1.0.0",
+       "platform": "linux",
+       "mode": "backend"
+      },
+      "role": "operator",
+      "scopes": [
+       "operator.admin",
+       "operator.approvals",
+       "operator.pairing"
+      ],
+      "device": {
+       "id": "65b60673d6ed884bf01c2c222d82ada0740f29ac3355d6a925c81f17f47a27b8",
+       "publicKey": "ebVWLo_mVPlAeLES6KmLp5AfhTrmlb7X4OORC60ElmQ",
+       "signature": "LLazzh_G4HKNS6_IFbHL2S__G7y2W7-FHqH2dGa25xuq4W2RTpSgAGqY_RQme4UecIeVNdnQI4h4spIqgwe1Dw",
+       "signedAt": 1796586755636,
+       "nonce": "nonce-0123456789"
+      },
+      "auth": {
+       "token": "t"
+      }
+     }
+    },
+    {
+     "type": "req",
+     "id": "4f122f63-1c7e-4f8f-8a01-d695fb1665e3",
+     "method": "chat.send",
+     "params": {
+      "sessionKey": "agent:main:main",
+      "message": "hi",
+      "thinking": "low",
+      "timeoutMs": 30000,
+      "idempotencyKey": "0a719539-4dc4-4d77-8637-a4431ffeed13"
+     }
+    },
+    {
+     "type": "req",
+     "id": "373599bc-e630-447b-b3ea-f01ffa6b1b15",
+     "method": "chat.send",
+     "params": {
+      "sessionKey": "agent:main:main",
+      "message": "again",
+      "thinking": "low",
+      "timeoutMs": 30000,
+      "idempotencyKey": "712c9f64-a4e7-4602-98ea-440e2a0260c9"
+     }
+    },
+    {
+     "type": "req",
+     "id": "8bd91389-ea22-4c02-b042-3ac4e5c82ddd",
+     "method": "chat.abort",
+     "params": {
+      "sessionKey": "agent:main:main"
+     }
+    }
+   ],
+   "logs": [
+    "Connecting to gateway: <url>",
+    "WebSocket opened, waiting for challenge...",
+    "Received challenge nonce: nonce-01...",
+    "Using device ID: 65b60673d6ed884b...",
+    "Storing device auth token",
+    "Connected! Server: gw-host, Main session: agent:main:main",
+    "Session started: agent:main:main",
+    "Sent prompt, runId: run-1",
+    "Sent prompt, runId: undefined"
+   ],
+   "deviceId": "65b60673d6ed884bf01c2c222d82ada0740f29ac3355d6a925c81f17f47a27b8"
+  },
+  {
+   "name": "pairing",
+   "config": {
+    "token": "t"
+   },
+   "script": {
+    "challenge": {
+     "type": "event",
+     "event": "connect.challenge",
+     "payload": {
+      "nonce": "nonce-0123456789"
+     }
+    },
+    "responses": {
+     "connect": [
+      {
+       "ok": false,
+       "error": {
+        "code": "NOT_PAIRED",
+        "message": "requestId: dead-beef"
+       }
+      }
+     ]
+    },
+    "after": {}
+   },
+   "ops": [
+    [
+     "start"
+    ],
+    [
+     "prompt",
+     "x"
+    ],
+    [
+     "wait"
+    ]
+   ],
+   "results": [
+    {
+     "err": "Device pairing required"
+    },
+    {
+     "err": "Not connected to OpenClaw gateway"
+    },
+    {
+     "ok": null
+    }
+   ],
+   "messages": [
+    {
+     "type": "event",
+     "name": "openclaw-pairing-required",
+     "payload": {
+      "pairingRequestId": "dead-beef",
+      "deviceId": "65b60673d6ed884bf01c2c222d82ada0740f29ac3355d6a925c81f17f47a27b8"
+     }
+    },
+    {
+     "type": "status",
+     "status": "stopped"
+    }
+   ],
+   "frames": [
+    {
+     "type": "req",
+     "id": "2b2935ec-aca2-47cb-b093-53f188133975",
+     "method": "connect",
+     "params": {
+      "minProtocol": 3,
+      "maxProtocol": 3,
+      "client": {
+       "id": "node-host",
+       "displayName": "Happy CLI",
+       "version": "1.0.0",
+       "platform": "linux",
+       "mode": "backend"
+      },
+      "role": "operator",
+      "scopes": [
+       "operator.admin",
+       "operator.approvals",
+       "operator.pairing"
+      ],
+      "device": {
+       "id": "65b60673d6ed884bf01c2c222d82ada0740f29ac3355d6a925c81f17f47a27b8",
+       "publicKey": "ebVWLo_mVPlAeLES6KmLp5AfhTrmlb7X4OORC60ElmQ",
+       "signature": "HiLJZGUSrippYOfwla5KgVhHj1WigUw_iEnzj_x9lxHOJ6txL6FyhEoRa41mxJK_eMkW-mFC9ijnx98tI7d-Dg",
+       "signedAt": 1796586756202,
+       "nonce": "nonce-0123456789"
+      },
+      "auth": {
+       "token": "t"
+      }
+     }
+    }
+   ],
+   "logs": [
+    "Connecting to gateway: <url>",
+    "WebSocket opened, waiting for challenge...",
+    "Received challenge nonce: nonce-01...",
+    "Using device ID: 65b60673d6ed884b...",
+    "Connect failed: NOT_PAIRED: requestId: dead-beef"
+   ],
+   "deviceId": "65b60673d6ed884bf01c2c222d82ada0740f29ac3355d6a925c81f17f47a27b8"
+  },
+  {
+   "name": "no_main_session",
+   "config": {
+    "token": "t"
+   },
+   "script": {
+    "challenge": {
+     "type": "event",
+     "event": "connect.challenge",
+     "payload": {
+      "nonce": "nonce-0123456789"
+     }
+    },
+    "responses": {
+     "connect": [
+      {
+       "ok": true,
+       "payload": {}
+      }
+     ]
+    },
+    "after": {}
+   },
+   "ops": [
+    [
+     "start"
+    ]
+   ],
+   "results": [
+    {
+     "err": "No main session key from gateway"
+    }
+   ],
+   "messages": [
+    {
+     "type": "status",
+     "status": "stopped"
+    }
+   ],
+   "frames": [
+    {
+     "type": "req",
+     "id": "4d427a59-e7aa-4f1e-9f99-fbb420f2b66d",
+     "method": "connect",
+     "params": {
+      "minProtocol": 3,
+      "maxProtocol": 3,
+      "client": {
+       "id": "node-host",
+       "displayName": "Happy CLI",
+       "version": "1.0.0",
+       "platform": "linux",
+       "mode": "backend"
+      },
+      "role": "operator",
+      "scopes": [
+       "operator.admin",
+       "operator.approvals",
+       "operator.pairing"
+      ],
+      "device": {
+       "id": "65b60673d6ed884bf01c2c222d82ada0740f29ac3355d6a925c81f17f47a27b8",
+       "publicKey": "ebVWLo_mVPlAeLES6KmLp5AfhTrmlb7X4OORC60ElmQ",
+       "signature": "n--BD_o9jTQ7fiHHi1TYnMGll-qfrsveVb-77aPEJC3d63mmW8CfLu0Q9iWINStLY93YocArcpLy6UNkH_AzAA",
+       "signedAt": 1796586756565,
+       "nonce": "nonce-0123456789"
+      },
+      "auth": {
+       "token": "t"
+      }
+     }
+    }
+   ],
+   "logs": [
+    "Connecting to gateway: <url>",
+    "WebSocket opened, waiting for challenge...",
+    "Received challenge nonce: nonce-01...",
+    "Using device ID: 65b60673d6ed884b...",
+    "Connected! Server: null, Main session: null"
+   ],
+   "deviceId": "65b60673d6ed884bf01c2c222d82ada0740f29ac3355d6a925c81f17f47a27b8"
+  },
+  {
+   "name": "refused",
+   "config": {},
+   "refused": true,
+   "script": {
+    "challenge": {
+     "type": "event",
+     "event": "connect.challenge",
+     "payload": {
+      "nonce": "nonce-0123456789"
+     }
+    },
+    "responses": {},
+    "after": {}
+   },
+   "ops": [
+    [
+     "start"
+    ]
+   ],
+   "results": [
+    {
+     "err": "OpenClaw connection error: Connection failed"
+    }
+   ],
+   "messages": [
+    {
+     "type": "status",
+     "status": "error",
+     "detail": "Connection failed"
+    },
+    {
+     "type": "status",
+     "status": "stopped"
+    },
+    {
+     "type": "status",
+     "status": "stopped"
+    }
+   ],
+   "frames": [],
+   "logs": [
+    "Connecting to gateway: <url>",
+    "WebSocket error: connect ECONNREFUSED 127.0.0.1:1",
+    "WebSocket closed: 1006 "
+   ],
+   "deviceId": null
+  }
+ ]
+}

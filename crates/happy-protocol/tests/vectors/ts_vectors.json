@@ -1,0 +1,275 @@
+{
+ "legacy": {
+  "key": "AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA=",
+  "plaintext": {
+   "text": "héllo 你好 🚀",
+   "n": 42,
+   "f": 0.5,
+   "arr": [
+    1,
+    null,
+    true
+   ],
+   "nested": {
+    "a": "b"
+   }
+  },
+  "bundle": "3sHnlVwJdc5aQW5njqzJpu8C4uDWylgMjmI9FgxZBbl8n1iIgKD+fsGAbHdvctaFQpQzJqbqGfBsjajmPn0WuQowh3Mtajg+hoCM0w3k+0uI+4kc/pt2M47dQOu4UDKTcFbAYtVtTUkWHvHDrKb/6ZJ6fdryI08S3tnd"
+ },
+ "dataKey": {
+  "key": "ZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXp7fH1+f4CBgoM=",
+  "plaintext": {
+   "text": "héllo 你好 🚀",
+   "n": 42,
+   "f": 0.5,
+   "arr": [
+    1,
+    null,
+    true
+   ],
+   "nested": {
+    "a": "b"
+   }
+  },
+  "bundle": "AKYmur02KcEYAmzIp+Q5oqsHV76jRp+RxmZNPj00bjVks1MX41pkEGnH432cik0s7K2NAhWSnxfuaHLb2zuX4+zcluQNNuK8NVMrlWi7M3RHwQYDnl2RxQwRNPIL20/EblI9JN+obAW+aiuPUVqocw=="
+ },
+ "blob": {
+  "key": "AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA=",
+  "data": "AwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+P0BBQkNERUZHSElKS0xNTk9QUVJTVFVWV1hZWltcXV5fYGFiY2RlZg==",
+  "bundle": "nFKy+Rz9LEwu4xvz1mk+mFED30KMdHYcJdsR/3xQDeLXRLuj4evO41NCxgJTXjI5uJ+rFqDxbM8IzWTaENy2BplDPvl1RkXqYjCL9WoFhs+4e3qXhkia5M0cjnHZUbr8brjvDFGosn5uw2gLA/5G2LA73ZTmctCy9lxKMs92jxJemjSgdJyQaQifPqs="
+ },
+ "sealed": {
+  "seed": "BwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyAhIiMkJSY=",
+  "recipientPub": "wSRWdbs4WrZ39B20Trf+O3YDOTrK1Sxjpr4jgjKj9yc=",
+  "data": "CQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMA==",
+  "bundle": "cOloWkR2ElrzDPTsB7D1ISgmn/a+mGsxC6dr6uXk8EGx1nUumlUs6vDEczK1q5GSgwSEXAyF9Ow33bQh0AjRqhqP+QnxGpdAdnZryvwYwHlUV4Fl9/u5jT9fpc4QwEIDDqMNLxoF2cTxADwnXFSF9g=="
+ },
+ "wrappedDataKey": {
+  "seed": "BwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyAhIiMkJSY=",
+  "key": "yMnKy8zNzs/Q0dLT1NXW19jZ2tvc3d7f4OHi4+Tl5uc=",
+  "wrapped": "AOCo7mV9V/CdHHFPB5PD42YxWqh7paW87WIGmsVT3FIFqp4WJ6j19ZX+5SJoHX0F83M9J1N8RTa4C3xpZV7pw2jDaWGXVeP+vjarziAJHfWFzYPcGZuRKThxpTuk921cr0sPLrj3VNhY"
+ },
+ "auth": {
+  "seed": "BwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyAhIiMkJSY=",
+  "challenge": "lZyw5kCq841jzLFHWQ0HeelR+eVaFKhtLzYrOI/LrGc=",
+  "publicKey": "ANBaHR6iUTltVXr71FiLPG2Z2+uXL+0QoyVi6ibc3Po=",
+  "signature": "WNvesgrDRiFcJhZ7BsLuWnXl2LQZhaOTRgD2GPS/THP4xrCIeehwnR48VXZtCK0nvUXASa+xIVaEZcvLKZEhDg=="
+ },
+ "deriveKey": [
+  {
+   "master": "AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA=",
+   "usage": "Happy Blobs",
+   "path": [
+    "master"
+   ],
+   "key": "ac84016a86abbb3c20c7624b8f48707ed47ec549e353b40afa8301d5acf5fad4"
+  },
+  {
+   "master": "yMnKy8zNzs/Q0dLT1NXW19jZ2tvc3d7f4OHi4+Tl5uc=",
+   "usage": "Happy Blobs",
+   "path": [
+    "session"
+   ],
+   "key": "11e36a6fa8eb8e4e223b277c43edaa0ad414c8cd46a93ca3f1a7b5be486f47ae"
+  },
+  {
+   "master": "BwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyAhIiMkJSY=",
+   "usage": "Happy EnCoder",
+   "path": [],
+   "key": "5be27cf1b0d9d696233d47312b7c870ae8fc052ed51e6564d6d81d6bbf54aff1"
+  },
+  {
+   "master": "BwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyAhIiMkJSY=",
+   "usage": "X",
+   "path": [
+    "a",
+    "bb",
+    "你"
+   ],
+   "key": "569edb8353276be2bdba49a20134365f2da8a130918467a0be30403a3f78449d"
+  }
+ ],
+ "hashes": [
+  {
+   "value": {
+    "isPlan": false,
+    "model": "opus",
+    "effort": "medium"
+   },
+   "json": "{\"effort\":\"medium\",\"isPlan\":false,\"model\":\"opus\"}",
+   "hex": "98339a4f68b669dcdfda14c8343826bfaaf71f27220e2f35ab5dbb45b7d85da1",
+   "b64url": "mDOaT2i2adzf2hTINDgmv6r3HyciDi81q127RbfYXaE"
+  },
+  {
+   "value": {
+    "isPlan": true,
+    "allowedTools": [
+     "Bash(ls:*)",
+     "Read"
+    ],
+    "disallowedTools": [],
+    "customSystemPrompt": "x\n\"y\"\t\u0001"
+   },
+   "json": "{\"allowedTools\":[\"Bash(ls:*)\",\"Read\"],\"customSystemPrompt\":\"x\\n\\\"y\\\"\\t\\u0001\",\"disallowedTools\":[],\"isPlan\":true}",
+   "hex": "bee3bcd725c6657b943674d3b88878ee0691a5ab48ba2594dd625ad5b6620c88",
+   "b64url": "vuO81yXGZXuUNnTTuIh47gaRpatIuiWU3WJa1bZiDIg"
+  },
+  {
+   "value": {
+    "b": 1,
+    "a": 2,
+    "B": 3,
+    "é": 4,
+    "😀": 5,
+    "｡": 6,
+    "aa": [
+     3,
+     2,
+     1
+    ]
+   },
+   "json": "{\"B\":3,\"a\":2,\"aa\":[3,2,1],\"b\":1,\"é\":4,\"😀\":5,\"｡\":6}",
+   "hex": "f98028143e3ecc0f6f2c66db4c450a703da0762e9a5ebfaca0c2f163b995e8e0",
+   "b64url": "-YAoFD4-zA9vLGbbTEUKcD2gdi6aXr-soMLxY7mV6OA"
+  },
+  {
+   "value": {
+    "nums": [
+     0,
+     0,
+     0.1,
+     1e+21,
+     1e-7,
+     1.5e-7,
+     123456789012345680000,
+     5e-324,
+     -1.25,
+     1e+300,
+     9007199254740992,
+     100,
+     0.000001
+    ]
+   },
+   "json": "{\"nums\":[0,0,0.1,1e+21,1e-7,1.5e-7,123456789012345680000,5e-324,-1.25,1e+300,9007199254740992,100,0.000001]}",
+   "hex": "22ccb1514167e64f043282da6483b464074b8675c8dbcfffe870a24aea542012",
+   "b64url": "IsyxUUFn5k8EMoLaZIO0ZAdLhnXI28__6HCiSupUIBI"
+  },
+  {
+   "value": {
+    "deep": {
+     "z": {
+      "y": [
+       {
+        "b": 1,
+        "a": []
+       },
+       {}
+      ]
+     },
+     "a": null
+    }
+   },
+   "json": "{\"deep\":{\"a\":null,\"z\":{\"y\":[{\"a\":[],\"b\":1},{}]}}}",
+   "hex": "0f3695651049e1f97ce7fc208ea267dfdc192ff1a6e757dec2a9938f0c1ef12e",
+   "b64url": "DzaVZRBJ4fl85_wgjqJn39wZL_Gm51fewqmTjwwe8S4"
+  }
+ ],
+ "undefinedHash": {
+  "input": "model undefined omitted",
+  "hex": "ac40aba33152f61f397500c22a358e0823ad9276736dd4a2225fab8797dcebcd"
+ },
+ "cuids": [
+  "wlhuhs7gn6n62tht320zhcdm",
+  "dcnj3z1sodgin2566hjg4for",
+  "icktas2m3wonx2wvt9pdhec1",
+  "fab9muzxkz4a1keel9drm8w2",
+  "bmxraezy567eqyfuky44g9c9",
+  "gm9q73oyo0g998eo2y0741c6",
+  "qwlz0cx04vokang6at4ltdze",
+  "itpqryo4eu4cv1xjne5yj8os",
+  "xruoanrehxnwye6bqt8uqznn",
+  "eb7afwotueag6hm72y0xkh2m",
+  "szg9rw9gy7z5lu78vqogquyr",
+  "fifa4imu3y6x66d5xvov5srw",
+  "tkxjlox60fr3jv69evkv7lcd",
+  "houmqoefgo8ga5dy4lf6931d",
+  "pgqm104a8agyhq2p8q9xmk32",
+  "ih6wsmfoca590op2h9drdzvd",
+  "ax8p6hxqtzibosme5y0v6bxl",
+  "bn34orp26emknokxbwvseq9e",
+  "cqesposbbjwm3wigc38qgjnx",
+  "ft9ub8popfjv3ni6iswcdc3r"
+ ],
+ "isCuid": [
+  {
+   "s": "abc",
+   "ok": true
+  },
+  {
+   "s": "a",
+   "ok": false
+  },
+  {
+   "s": "ABC",
+   "ok": false
+  },
+  {
+   "s": "c0ffee",
+   "ok": true
+  },
+  {
+   "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "ok": true
+  },
+  {
+   "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "ok": false
+  },
+  {
+   "s": "a-b",
+   "ok": false
+  }
+ ],
+ "envelope": {
+  "id": "cid0000000000000000000001",
+  "time": 1700000000000,
+  "role": "agent",
+  "turn": "tturn",
+  "subagent": "c0ffee",
+  "claudeUuid": "uuid-1",
+  "usage": {
+   "input_tokens": 1,
+   "cache_read_input_tokens": 3,
+   "output_tokens": 2,
+   "foo": "bar"
+  },
+  "ev": {
+   "t": "tool-call-start",
+   "call": "tu1",
+   "name": "Bash",
+   "title": "Run ls",
+   "description": "Run ls",
+   "args": {
+    "command": "ls"
+   }
+  }
+ },
+ "strip": [
+  {
+   "s": "<task-notification>a</task-notification> hi",
+   "out": "hi"
+  },
+  {
+   "s": "  <task-notification><task-notification>x</task-notification></task-notification>\n<task-notification>y</task-notification>rest",
+   "out": "rest"
+  },
+  {
+   "s": "<task-notification>unclosed",
+   "out": "<task-notification>unclosed"
+  },
+  {
+   "s": "plain",
+   "out": "plain"
+  }
+ ]
+}

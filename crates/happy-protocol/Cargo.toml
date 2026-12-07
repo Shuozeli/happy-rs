@@ -1,0 +1,24 @@
+[package]
+name = "happy-protocol"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+description = "Happy wire protocol: typed schemas, encryption (legacy + dataKey), key wrap, key derivation, cuid2, deterministic JSON"
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+base64.workspace = true
+crypto_box.workspace = true
+crypto_secretbox.workspace = true
+aes-gcm.workspace = true
+ed25519-dalek.workspace = true
+sha2.workspace = true
+sha3.workspace = true
+hmac.workspace = true
+rand.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+reqwest.workspace = true

@@ -1,0 +1,28 @@
+[package]
+name = "happy-claude"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+description = "Claude Code integration for happy-rs: remote launcher, session, outgoing queue, usage limits, helpers"
+
+[dependencies]
+uuid.workspace = true
+happy-protocol = { path = "../happy-protocol" }
+happy-client = { path = "../happy-client" }
+claude-agent = { path = "../claude-agent" }
+agent-runtime = { path = "../agent-runtime" }
+session-mappers = { path = "../session-mappers" }
+indexmap.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+tokio-util.workspace = true
+axum.workspace = true
+notify.workspace = true
+crossterm.workspace = true
+happy-transcript = { path = "../happy-transcript" }
+
+[dev-dependencies]
+reqwest.workspace = true
+tokio = { workspace = true, features = ["rt-multi-thread"] }
+tempfile.workspace = true

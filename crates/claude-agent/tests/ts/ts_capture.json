@@ -1,0 +1,499 @@
+{
+ "minimal": {
+  "command": "/fake/claude",
+  "args": [
+   "--output-format",
+   "stream-json",
+   "--verbose",
+   "--input-format",
+   "stream-json",
+   "--permission-mode",
+   "default"
+  ],
+  "cwd": null,
+  "env": {
+   "CLAUDE_CODE_ENTRYPOINT": "sdk-ts",
+   "CLAUDE_AGENT_SDK_VERSION": "0.3.167"
+  },
+  "envCount": 57,
+  "initialize": {
+   "subtype": "initialize",
+   "systemPrompt": [
+    ""
+   ]
+  }
+ },
+ "common": {
+  "command": "/fake/claude",
+  "args": [
+   "--output-format",
+   "stream-json",
+   "--verbose",
+   "--input-format",
+   "stream-json",
+   "--effort",
+   "high",
+   "--max-turns",
+   "3",
+   "--max-budget-usd",
+   "1.5",
+   "--model",
+   "opus",
+   "--permission-prompt-tool",
+   "stdio",
+   "--resume",
+   "abc",
+   "--allowedTools",
+   "Read,Bash(ls:*)",
+   "--disallowedTools",
+   "Write",
+   "--tools",
+   "Read,Bash",
+   "--permission-mode",
+   "plan",
+   "--fallback-model",
+   "sonnet"
+  ],
+  "cwd": "/tmp",
+  "env": {
+   "CLAUDE_CODE_ENTRYPOINT": "sdk-ts",
+   "CLAUDE_AGENT_SDK_VERSION": "0.3.167"
+  },
+  "envCount": 57,
+  "initialize": {
+   "subtype": "initialize",
+   "systemPrompt": [
+    ""
+   ]
+  }
+ },
+ "thinking_adaptive": {
+  "command": "/fake/claude",
+  "args": [
+   "--output-format",
+   "stream-json",
+   "--verbose",
+   "--input-format",
+   "stream-json",
+   "--thinking",
+   "adaptive",
+   "--thinking-display",
+   "summarized",
+   "--permission-mode",
+   "default"
+  ],
+  "cwd": null,
+  "env": {
+   "CLAUDE_CODE_ENTRYPOINT": "sdk-ts",
+   "CLAUDE_AGENT_SDK_VERSION": "0.3.167"
+  },
+  "envCount": 57,
+  "initialize": {
+   "subtype": "initialize",
+   "systemPrompt": [
+    ""
+   ]
+  }
+ },
+ "thinking_budget": {
+  "command": "/fake/claude",
+  "args": [
+   "--output-format",
+   "stream-json",
+   "--verbose",
+   "--input-format",
+   "stream-json",
+   "--max-thinking-tokens",
+   "2048",
+   "--permission-mode",
+   "default"
+  ],
+  "cwd": null,
+  "env": {
+   "CLAUDE_CODE_ENTRYPOINT": "sdk-ts",
+   "CLAUDE_AGENT_SDK_VERSION": "0.3.167"
+  },
+  "envCount": 57,
+  "initialize": {
+   "subtype": "initialize",
+   "systemPrompt": [
+    ""
+   ]
+  }
+ },
+ "max_thinking_zero": {
+  "command": "/fake/claude",
+  "args": [
+   "--output-format",
+   "stream-json",
+   "--verbose",
+   "--input-format",
+   "stream-json",
+   "--thinking",
+   "disabled",
+   "--permission-mode",
+   "default"
+  ],
+  "cwd": null,
+  "env": {
+   "CLAUDE_CODE_ENTRYPOINT": "sdk-ts",
+   "CLAUDE_AGENT_SDK_VERSION": "0.3.167"
+  },
+  "envCount": 57,
+  "initialize": {
+   "subtype": "initialize",
+   "systemPrompt": [
+    ""
+   ]
+  }
+ },
+ "prompt_custom": {
+  "command": "/fake/claude",
+  "args": [
+   "--output-format",
+   "stream-json",
+   "--verbose",
+   "--input-format",
+   "stream-json",
+   "--permission-mode",
+   "default"
+  ],
+  "cwd": null,
+  "env": {
+   "CLAUDE_CODE_ENTRYPOINT": "sdk-ts",
+   "CLAUDE_AGENT_SDK_VERSION": "0.3.167"
+  },
+  "envCount": 57,
+  "initialize": {
+   "subtype": "initialize",
+   "systemPrompt": [
+    "You are terse."
+   ]
+  }
+ },
+ "prompt_preset": {
+  "command": "/fake/claude",
+  "args": [
+   "--output-format",
+   "stream-json",
+   "--verbose",
+   "--input-format",
+   "stream-json",
+   "--permission-mode",
+   "default"
+  ],
+  "cwd": null,
+  "env": {
+   "CLAUDE_CODE_ENTRYPOINT": "sdk-ts",
+   "CLAUDE_AGENT_SDK_VERSION": "0.3.167"
+  },
+  "envCount": 57,
+  "initialize": {
+   "subtype": "initialize",
+   "appendSystemPrompt": "Extra rules",
+   "excludeDynamicSections": true
+  }
+ },
+ "prompt_parts": {
+  "command": "/fake/claude",
+  "args": [
+   "--output-format",
+   "stream-json",
+   "--verbose",
+   "--input-format",
+   "stream-json",
+   "--permission-mode",
+   "default"
+  ],
+  "cwd": null,
+  "env": {
+   "CLAUDE_CODE_ENTRYPOINT": "sdk-ts",
+   "CLAUDE_AGENT_SDK_VERSION": "0.3.167"
+  },
+  "envCount": 57,
+  "initialize": {
+   "subtype": "initialize",
+   "systemPrompt": [
+    "a",
+    "b"
+   ]
+  }
+ },
+ "mcp": {
+  "command": "/fake/claude",
+  "args": [
+   "--output-format",
+   "stream-json",
+   "--verbose",
+   "--input-format",
+   "stream-json",
+   "--mcp-config",
+   "{\"mcpServers\":{\"fs\":{\"type\":\"stdio\",\"command\":\"mcp-fs\",\"args\":[\"--root\",\"/\"]},\"web\":{\"type\":\"http\",\"url\":\"http://127.0.0.1:9/mcp\",\"headers\":{\"A\":\"b\"}}}}",
+   "--permission-mode",
+   "default"
+  ],
+  "cwd": null,
+  "env": {
+   "CLAUDE_CODE_ENTRYPOINT": "sdk-ts",
+   "CLAUDE_AGENT_SDK_VERSION": "0.3.167"
+  },
+  "envCount": 57,
+  "initialize": {
+   "subtype": "initialize",
+   "sdkMcpServers": [
+    "tools"
+   ],
+   "systemPrompt": [
+    ""
+   ]
+  }
+ },
+ "sandbox_settings": {
+  "command": "/fake/claude",
+  "args": [
+   "--output-format",
+   "stream-json",
+   "--verbose",
+   "--input-format",
+   "stream-json",
+   "--permission-mode",
+   "default",
+   "--settings",
+   "{\"model\":\"x\",\"sandbox\":{\"enabled\":true,\"failIfUnavailable\":true}}"
+  ],
+  "cwd": null,
+  "env": {
+   "CLAUDE_CODE_ENTRYPOINT": "sdk-ts",
+   "CLAUDE_AGENT_SDK_VERSION": "0.3.167"
+  },
+  "envCount": 57,
+  "initialize": {
+   "subtype": "initialize",
+   "systemPrompt": [
+    ""
+   ]
+  }
+ },
+ "skills_agents_hooks": {
+  "command": "/fake/claude",
+  "args": [
+   "--output-format",
+   "stream-json",
+   "--verbose",
+   "--input-format",
+   "stream-json",
+   "--allowedTools",
+   "Read,Skill(pdf),Skill(docx)",
+   "--permission-mode",
+   "default"
+  ],
+  "cwd": null,
+  "env": {
+   "CLAUDE_CODE_ENTRYPOINT": "sdk-ts",
+   "CLAUDE_AGENT_SDK_VERSION": "0.3.167"
+  },
+  "envCount": 57,
+  "initialize": {
+   "subtype": "initialize",
+   "hooks": {
+    "PreToolUse": [
+     {
+      "matcher": "Bash",
+      "hookCallbackIds": [
+       "hook_0",
+       "hook_1"
+      ],
+      "timeout": 5
+     }
+    ],
+    "Stop": [
+     {
+      "hookCallbackIds": [
+       "hook_2"
+      ]
+     }
+    ]
+   },
+   "systemPrompt": [
+    ""
+   ],
+   "agents": {
+    "rev": {
+     "description": "reviewer",
+     "prompt": "review"
+    }
+   },
+   "skills": [
+    "pdf",
+    "docx"
+   ]
+  }
+ },
+ "misc": {
+  "command": "/fake/claude",
+  "args": [
+   "--output-format",
+   "stream-json",
+   "--verbose",
+   "--input-format",
+   "stream-json",
+   "--task-budget",
+   "1000",
+   "--agent",
+   "rev",
+   "--betas",
+   "context-1m-2025-08-07",
+   "--json-schema",
+   "{\"type\":\"object\"}",
+   "--debug",
+   "--continue",
+   "--setting-sources=user,project",
+   "--strict-mcp-config",
+   "--permission-mode",
+   "default",
+   "--allow-dangerously-skip-permissions",
+   "--include-hook-events",
+   "--include-partial-messages",
+   "--add-dir",
+   "/a",
+   "--add-dir",
+   "/b",
+   "--plugin-dir",
+   "/plug",
+   "--fork-session",
+   "--resume-session-at",
+   "u1",
+   "--session-id",
+   "sid",
+   "--no-session-persistence",
+   "--foo-bar",
+   "x",
+   "--flag"
+  ],
+  "cwd": null,
+  "env": {
+   "CLAUDE_CODE_ENTRYPOINT": "sdk-ts",
+   "CLAUDE_AGENT_SDK_VERSION": "0.3.167",
+   "CLAUDE_CODE_ENABLE_SDK_FILE_CHECKPOINTING": "true",
+   "CLAUDE_CODE_QUESTION_PREVIEW_FORMAT": "markdown"
+  },
+  "envCount": 59,
+  "initialize": {
+   "subtype": "initialize",
+   "jsonSchema": {
+    "type": "object"
+   },
+   "systemPrompt": [
+    ""
+   ],
+   "planModeInstructions": "plan!",
+   "title": "T",
+   "promptSuggestions": true,
+   "agentProgressSummaries": false,
+   "forwardSubagentText": true
+  }
+ },
+ "tools_empty": {
+  "command": "/fake/claude",
+  "args": [
+   "--output-format",
+   "stream-json",
+   "--verbose",
+   "--input-format",
+   "stream-json",
+   "--tools",
+   "",
+   "--permission-mode",
+   "default"
+  ],
+  "cwd": null,
+  "env": {
+   "CLAUDE_CODE_ENTRYPOINT": "sdk-ts",
+   "CLAUDE_AGENT_SDK_VERSION": "0.3.167"
+  },
+  "envCount": 57,
+  "initialize": {
+   "subtype": "initialize",
+   "systemPrompt": [
+    ""
+   ]
+  }
+ },
+ "tools_preset": {
+  "command": "/fake/claude",
+  "args": [
+   "--output-format",
+   "stream-json",
+   "--verbose",
+   "--input-format",
+   "stream-json",
+   "--tools",
+   "default",
+   "--permission-mode",
+   "default"
+  ],
+  "cwd": null,
+  "env": {
+   "CLAUDE_CODE_ENTRYPOINT": "sdk-ts",
+   "CLAUDE_AGENT_SDK_VERSION": "0.3.167"
+  },
+  "envCount": 57,
+  "initialize": {
+   "subtype": "initialize",
+   "systemPrompt": [
+    ""
+   ]
+  }
+ },
+ "skills_all": {
+  "command": "/fake/claude",
+  "args": [
+   "--output-format",
+   "stream-json",
+   "--verbose",
+   "--input-format",
+   "stream-json",
+   "--allowedTools",
+   "Skill",
+   "--permission-mode",
+   "default"
+  ],
+  "cwd": null,
+  "env": {
+   "CLAUDE_CODE_ENTRYPOINT": "sdk-ts",
+   "CLAUDE_AGENT_SDK_VERSION": "0.3.167"
+  },
+  "envCount": 57,
+  "initialize": {
+   "subtype": "initialize",
+   "systemPrompt": [
+    ""
+   ]
+  }
+ },
+ "env_replace": {
+  "command": "/fake/claude",
+  "args": [
+   "--output-format",
+   "stream-json",
+   "--verbose",
+   "--input-format",
+   "stream-json",
+   "--permission-mode",
+   "default"
+  ],
+  "cwd": null,
+  "env": {
+   "CLAUDE_CODE_ENTRYPOINT": "sdk-ts",
+   "CLAUDE_AGENT_SDK_VERSION": "0.3.167",
+   "ONLY": "1"
+  },
+  "envCount": 3,
+  "initialize": {
+   "subtype": "initialize",
+   "systemPrompt": [
+    ""
+   ]
+  }
+ }
+}

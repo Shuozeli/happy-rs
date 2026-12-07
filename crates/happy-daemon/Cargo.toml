@@ -1,0 +1,25 @@
+[package]
+name = "happy-daemon"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+description = "happy-cli daemon port: machine registration + RPC, session spawning/tracking, local HTTP control API, daemon.state.json/lock/sessions.json (file- and wire-compatible with the TS daemon)"
+
+[dependencies]
+happy-client = { path = "../happy-client" }
+happy-protocol = { path = "../happy-protocol" }
+agent-runtime = { path = "../agent-runtime" }
+happy-codex = { path = "../happy-codex" }
+tokio = { workspace = true, features = ["rt-multi-thread", "fs"] }
+axum.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+reqwest.workspace = true
+uuid.workspace = true
+indexmap.workspace = true
+libc.workspace = true
+chrono.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+socketio = { path = "../socketio" }

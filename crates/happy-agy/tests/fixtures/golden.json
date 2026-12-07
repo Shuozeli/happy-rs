@@ -1,0 +1,1573 @@
+{
+ "constants": {
+  "AGY_BIN": "agy",
+  "AGY_MODELS": [
+   "Gemini 3.5 Flash (Medium)",
+   "Gemini 3.5 Flash (High)",
+   "Gemini 3.5 Flash (Low)",
+   "Gemini 3.1 Pro (Low)",
+   "Gemini 3.1 Pro (High)",
+   "Claude Sonnet 4.6 (Thinking)",
+   "Claude Opus 4.6 (Thinking)",
+   "GPT-OSS 120B (Medium)"
+  ],
+  "DEFAULT_AGY_MODEL": "Gemini 3.1 Pro (High)",
+  "AGY_PRINT_TIMEOUT": "10m",
+  "cacheSuffix": "/.gemini/antigravity-cli/cache/last_conversations.json"
+ },
+ "buildArgs": [
+  {
+   "input": {
+    "prompt": "hello world",
+    "permissionMode": "default"
+   },
+   "output": [
+    "--sandbox",
+    "--print",
+    "hello world"
+   ]
+  },
+  {
+   "input": {
+    "prompt": "p",
+    "permissionMode": "yolo"
+   },
+   "output": [
+    "--dangerously-skip-permissions",
+    "--print",
+    "p"
+   ]
+  },
+  {
+   "input": {
+    "prompt": "p",
+    "permissionMode": "safe-yolo"
+   },
+   "output": [
+    "--dangerously-skip-permissions",
+    "--print",
+    "p"
+   ]
+  },
+  {
+   "input": {
+    "prompt": "p",
+    "permissionMode": "bypassPermissions"
+   },
+   "output": [
+    "--dangerously-skip-permissions",
+    "--print",
+    "p"
+   ]
+  },
+  {
+   "input": {
+    "prompt": "p",
+    "permissionMode": "acceptEdits"
+   },
+   "output": [
+    "--dangerously-skip-permissions",
+    "--print",
+    "p"
+   ]
+  },
+  {
+   "input": {
+    "prompt": "p",
+    "permissionMode": "plan"
+   },
+   "output": [
+    "--sandbox",
+    "--print",
+    "p"
+   ]
+  },
+  {
+   "input": {
+    "prompt": "p",
+    "permissionMode": "read-only"
+   },
+   "output": [
+    "--sandbox",
+    "--print",
+    "p"
+   ]
+  },
+  {
+   "input": {
+    "prompt": "p",
+    "permissionMode": "unknown"
+   },
+   "output": [
+    "--sandbox",
+    "--print",
+    "p"
+   ]
+  },
+  {
+   "input": {
+    "prompt": "p",
+    "permissionMode": ""
+   },
+   "output": [
+    "--sandbox",
+    "--print",
+    "p"
+   ]
+  },
+  {
+   "input": {
+    "prompt": "p",
+    "permissionMode": "default",
+    "model": "Gemini 3.1 Pro (High)"
+   },
+   "output": [
+    "--model",
+    "Gemini 3.1 Pro (High)",
+    "--sandbox",
+    "--print",
+    "p"
+   ]
+  },
+  {
+   "input": {
+    "prompt": "p",
+    "permissionMode": "default",
+    "model": ""
+   },
+   "output": [
+    "--sandbox",
+    "--print",
+    "p"
+   ]
+  },
+  {
+   "input": {
+    "prompt": "p",
+    "permissionMode": "default",
+    "conversationId": "cid-123"
+   },
+   "output": [
+    "--conversation",
+    "cid-123",
+    "--sandbox",
+    "--print",
+    "p"
+   ]
+  },
+  {
+   "input": {
+    "prompt": "p",
+    "permissionMode": "default",
+    "conversationId": null
+   },
+   "output": [
+    "--sandbox",
+    "--print",
+    "p"
+   ]
+  },
+  {
+   "input": {
+    "prompt": "p",
+    "permissionMode": "default",
+    "conversationId": ""
+   },
+   "output": [
+    "--sandbox",
+    "--print",
+    "p"
+   ]
+  },
+  {
+   "input": {
+    "prompt": "p",
+    "permissionMode": "default",
+    "addDirs": [
+     "/a",
+     "/b"
+    ]
+   },
+   "output": [
+    "--sandbox",
+    "--add-dir",
+    "/a",
+    "--add-dir",
+    "/b",
+    "--print",
+    "p"
+   ]
+  },
+  {
+   "input": {
+    "prompt": "p",
+    "permissionMode": "default",
+    "addDirs": []
+   },
+   "output": [
+    "--sandbox",
+    "--print",
+    "p"
+   ]
+  },
+  {
+   "input": {
+    "prompt": "p",
+    "permissionMode": "default",
+    "printTimeout": "10m"
+   },
+   "output": [
+    "--sandbox",
+    "--print-timeout",
+    "10m",
+    "--print",
+    "p"
+   ]
+  },
+  {
+   "input": {
+    "prompt": "p",
+    "permissionMode": "default",
+    "printTimeout": ""
+   },
+   "output": [
+    "--sandbox",
+    "--print",
+    "p"
+   ]
+  },
+  {
+   "input": {
+    "prompt": "--print -x \"q\"\nmulti",
+    "permissionMode": "yolo",
+    "model": "Claude Opus 4.6 (Thinking)",
+    "conversationId": "c",
+    "addDirs": [
+     "/w"
+    ],
+    "printTimeout": "1h"
+   },
+   "output": [
+    "--conversation",
+    "c",
+    "--model",
+    "Claude Opus 4.6 (Thinking)",
+    "--dangerously-skip-permissions",
+    "--add-dir",
+    "/w",
+    "--print-timeout",
+    "1h",
+    "--print",
+    "--print -x \"q\"\nmulti"
+   ]
+  },
+  {
+   "input": {
+    "prompt": "",
+    "permissionMode": "default"
+   },
+   "output": [
+    "--sandbox",
+    "--print",
+    ""
+   ]
+  }
+ ],
+ "conversationStore": [
+  {
+   "cache": null,
+   "query": "$REAL",
+   "output": null
+  },
+  {
+   "cache": "{not json",
+   "query": "$REAL",
+   "output": null
+  },
+  {
+   "cache": "{\"$REAL\": \"a\"}",
+   "query": "$REAL",
+   "output": "a"
+  },
+  {
+   "cache": "{\"$REAL\": \"a\"}",
+   "query": "$LINK",
+   "output": "a"
+  },
+  {
+   "cache": "{\"$LINK\": \"b\", \"$REAL\": \"a\"}",
+   "query": "$LINK",
+   "output": "b"
+  },
+  {
+   "cache": "{\"$REAL\": 5}",
+   "query": "$REAL",
+   "output": null
+  },
+  {
+   "cache": "{\"$REAL\": 5}",
+   "query": "$LINK",
+   "output": null
+  },
+  {
+   "cache": "{\"$REAL\": \"\"}",
+   "query": "$REAL",
+   "output": ""
+  },
+  {
+   "cache": "{\"$REAL\": \"a\"}",
+   "query": "$ROOT/missing",
+   "output": null
+  },
+  {
+   "cache": "{\"$ROOT/missing\": \"m\"}",
+   "query": "$ROOT/missing",
+   "output": "m"
+  },
+  {
+   "cache": "[]",
+   "query": "$REAL",
+   "output": null
+  },
+  {
+   "cache": "\"str\"",
+   "query": "$LINK",
+   "output": null
+  },
+  {
+   "cache": "{}",
+   "query": "$LINK",
+   "output": null
+  },
+  {
+   "cache": "{\"$REAL\": {\"id\": \"x\"}}",
+   "query": "$LINK",
+   "output": null
+  }
+ ],
+ "backend": [
+  {
+   "name": "success_two_chunks",
+   "init": {
+    "permissionMode": "default",
+    "recorded": null
+   },
+   "turns": [
+    {
+     "prompt": "hi",
+     "events": [
+      [
+       "stdout",
+       "Hello "
+      ],
+      [
+       "stdout",
+       "world"
+      ],
+      [
+       "stderr",
+       "warn: x\n\n"
+      ],
+      [
+       "stderr",
+       "  \n"
+      ],
+      [
+       "stdout",
+       ""
+      ],
+      [
+       "close",
+       0
+      ]
+     ]
+    }
+   ],
+   "sessionId": {
+    "sessionId": "/work"
+   },
+   "spawns": [
+    {
+     "args": [
+      "--sandbox",
+      "--add-dir",
+      "/work",
+      "--print-timeout",
+      "10m",
+      "--print",
+      "hi"
+     ],
+     "stdio": [
+      "ignore",
+      "pipe",
+      "pipe"
+     ],
+     "cwd": "/work"
+    }
+   ],
+   "messages": [
+    {
+     "type": "status",
+     "status": "running"
+    },
+    {
+     "type": "model-output",
+     "textDelta": "Hello "
+    },
+    {
+     "type": "model-output",
+     "textDelta": "world"
+    },
+    {
+     "type": "status",
+     "status": "idle"
+    }
+   ],
+   "logs": [
+    "stderr: warn: x",
+    "agy conversation cache unchanged after turn; not adopting (will retry next turn)"
+   ],
+   "results": [
+    {
+     "ok": true,
+     "kills": []
+    }
+   ]
+  },
+  {
+   "name": "non_zero_exit",
+   "init": {
+    "permissionMode": "default",
+    "model": "Gemini 3.1 Pro (High)",
+    "recorded": null
+   },
+   "turns": [
+    {
+     "prompt": "hi",
+     "events": [
+      [
+       "stdout",
+       "partial"
+      ],
+      [
+       "close",
+       1
+      ]
+     ]
+    }
+   ],
+   "sessionId": {
+    "sessionId": "/work"
+   },
+   "spawns": [
+    {
+     "args": [
+      "--model",
+      "Gemini 3.1 Pro (High)",
+      "--sandbox",
+      "--add-dir",
+      "/work",
+      "--print-timeout",
+      "10m",
+      "--print",
+      "hi"
+     ],
+     "stdio": [
+      "ignore",
+      "pipe",
+      "pipe"
+     ],
+     "cwd": "/work"
+    }
+   ],
+   "messages": [
+    {
+     "type": "status",
+     "status": "running"
+    },
+    {
+     "type": "model-output",
+     "textDelta": "partial"
+    },
+    {
+     "type": "status",
+     "status": "error",
+     "detail": "agy exited with code 1"
+    }
+   ],
+   "logs": [
+    "agy conversation cache unchanged after turn; not adopting (will retry next turn)"
+   ],
+   "results": [
+    {
+     "error": "agy exited with code 1",
+     "kills": []
+    }
+   ]
+  },
+  {
+   "name": "resume_captured",
+   "init": {
+    "permissionMode": "default",
+    "recorded": null
+   },
+   "turns": [
+    {
+     "prompt": "first",
+     "record": "cid-xyz",
+     "events": [
+      [
+       "close",
+       0
+      ]
+     ]
+    },
+    {
+     "prompt": "second",
+     "events": [
+      [
+       "close",
+       0
+      ]
+     ]
+    }
+   ],
+   "sessionId": {
+    "sessionId": "/work"
+   },
+   "spawns": [
+    {
+     "args": [
+      "--sandbox",
+      "--add-dir",
+      "/work",
+      "--print-timeout",
+      "10m",
+      "--print",
+      "first"
+     ],
+     "stdio": [
+      "ignore",
+      "pipe",
+      "pipe"
+     ],
+     "cwd": "/work"
+    },
+    {
+     "args": [
+      "--conversation",
+      "cid-xyz",
+      "--sandbox",
+      "--add-dir",
+      "/work",
+      "--print-timeout",
+      "10m",
+      "--print",
+      "second"
+     ],
+     "stdio": [
+      "ignore",
+      "pipe",
+      "pipe"
+     ],
+     "cwd": "/work"
+    }
+   ],
+   "messages": [
+    {
+     "type": "status",
+     "status": "running"
+    },
+    {
+     "type": "status",
+     "status": "idle"
+    },
+    {
+     "type": "status",
+     "status": "running"
+    },
+    {
+     "type": "status",
+     "status": "idle"
+    }
+   ],
+   "logs": [
+    "pinned agy conversation cid-xyz"
+   ],
+   "results": [
+    {
+     "ok": true,
+     "kills": []
+    },
+    {
+     "ok": true,
+     "kills": []
+    }
+   ]
+  },
+  {
+   "name": "cross_resume_guard",
+   "init": {
+    "permissionMode": "default",
+    "recorded": "other-sessions-conversation"
+   },
+   "turns": [
+    {
+     "prompt": "first",
+     "events": [
+      [
+       "close",
+       0
+      ]
+     ]
+    },
+    {
+     "prompt": "second",
+     "events": [
+      [
+       "close",
+       0
+      ]
+     ]
+    }
+   ],
+   "sessionId": {
+    "sessionId": "/work"
+   },
+   "spawns": [
+    {
+     "args": [
+      "--sandbox",
+      "--add-dir",
+      "/work",
+      "--print-timeout",
+      "10m",
+      "--print",
+      "first"
+     ],
+     "stdio": [
+      "ignore",
+      "pipe",
+      "pipe"
+     ],
+     "cwd": "/work"
+    },
+    {
+     "args": [
+      "--sandbox",
+      "--add-dir",
+      "/work",
+      "--print-timeout",
+      "10m",
+      "--print",
+      "second"
+     ],
+     "stdio": [
+      "ignore",
+      "pipe",
+      "pipe"
+     ],
+     "cwd": "/work"
+    }
+   ],
+   "messages": [
+    {
+     "type": "status",
+     "status": "running"
+    },
+    {
+     "type": "status",
+     "status": "idle"
+    },
+    {
+     "type": "status",
+     "status": "running"
+    },
+    {
+     "type": "status",
+     "status": "idle"
+    }
+   ],
+   "logs": [
+    "agy conversation cache unchanged after turn; not adopting (will retry next turn)",
+    "agy conversation cache unchanged after turn; not adopting (will retry next turn)"
+   ],
+   "results": [
+    {
+     "ok": true,
+     "kills": []
+    },
+    {
+     "ok": true,
+     "kills": []
+    }
+   ]
+  },
+  {
+   "name": "adopt_over_stale",
+   "init": {
+    "permissionMode": "default",
+    "recorded": "stale-old"
+   },
+   "turns": [
+    {
+     "prompt": "first",
+     "record": "fresh-1",
+     "events": [
+      [
+       "close",
+       0
+      ]
+     ]
+    },
+    {
+     "prompt": "second",
+     "events": [
+      [
+       "close",
+       0
+      ]
+     ]
+    }
+   ],
+   "sessionId": {
+    "sessionId": "/work"
+   },
+   "spawns": [
+    {
+     "args": [
+      "--sandbox",
+      "--add-dir",
+      "/work",
+      "--print-timeout",
+      "10m",
+      "--print",
+      "first"
+     ],
+     "stdio": [
+      "ignore",
+      "pipe",
+      "pipe"
+     ],
+     "cwd": "/work"
+    },
+    {
+     "args": [
+      "--conversation",
+      "fresh-1",
+      "--sandbox",
+      "--add-dir",
+      "/work",
+      "--print-timeout",
+      "10m",
+      "--print",
+      "second"
+     ],
+     "stdio": [
+      "ignore",
+      "pipe",
+      "pipe"
+     ],
+     "cwd": "/work"
+    }
+   ],
+   "messages": [
+    {
+     "type": "status",
+     "status": "running"
+    },
+    {
+     "type": "status",
+     "status": "idle"
+    },
+    {
+     "type": "status",
+     "status": "running"
+    },
+    {
+     "type": "status",
+     "status": "idle"
+    }
+   ],
+   "logs": [
+    "pinned agy conversation fresh-1"
+   ],
+   "results": [
+    {
+     "ok": true,
+     "kills": []
+    },
+    {
+     "ok": true,
+     "kills": []
+    }
+   ]
+  },
+  {
+   "name": "resnapshot_while_unpinned",
+   "init": {
+    "permissionMode": "default",
+    "recorded": "stale-S"
+   },
+   "turns": [
+    {
+     "prompt": "first",
+     "events": [
+      [
+       "close",
+       0
+      ]
+     ]
+    },
+    {
+     "prompt": "second",
+     "recordBefore": "foreign-F",
+     "events": [
+      [
+       "close",
+       0
+      ]
+     ]
+    },
+    {
+     "prompt": "third",
+     "events": [
+      [
+       "close",
+       0
+      ]
+     ]
+    }
+   ],
+   "sessionId": {
+    "sessionId": "/work"
+   },
+   "spawns": [
+    {
+     "args": [
+      "--sandbox",
+      "--add-dir",
+      "/work",
+      "--print-timeout",
+      "10m",
+      "--print",
+      "first"
+     ],
+     "stdio": [
+      "ignore",
+      "pipe",
+      "pipe"
+     ],
+     "cwd": "/work"
+    },
+    {
+     "args": [
+      "--sandbox",
+      "--add-dir",
+      "/work",
+      "--print-timeout",
+      "10m",
+      "--print",
+      "second"
+     ],
+     "stdio": [
+      "ignore",
+      "pipe",
+      "pipe"
+     ],
+     "cwd": "/work"
+    },
+    {
+     "args": [
+      "--sandbox",
+      "--add-dir",
+      "/work",
+      "--print-timeout",
+      "10m",
+      "--print",
+      "third"
+     ],
+     "stdio": [
+      "ignore",
+      "pipe",
+      "pipe"
+     ],
+     "cwd": "/work"
+    }
+   ],
+   "messages": [
+    {
+     "type": "status",
+     "status": "running"
+    },
+    {
+     "type": "status",
+     "status": "idle"
+    },
+    {
+     "type": "status",
+     "status": "running"
+    },
+    {
+     "type": "status",
+     "status": "idle"
+    },
+    {
+     "type": "status",
+     "status": "running"
+    },
+    {
+     "type": "status",
+     "status": "idle"
+    }
+   ],
+   "logs": [
+    "agy conversation cache unchanged after turn; not adopting (will retry next turn)",
+    "agy conversation cache unchanged after turn; not adopting (will retry next turn)",
+    "agy conversation cache unchanged after turn; not adopting (will retry next turn)"
+   ],
+   "results": [
+    {
+     "ok": true,
+     "kills": []
+    },
+    {
+     "ok": true,
+     "kills": []
+    },
+    {
+     "ok": true,
+     "kills": []
+    }
+   ]
+  },
+  {
+   "name": "keep_pinned",
+   "init": {
+    "permissionMode": "default",
+    "recorded": null
+   },
+   "turns": [
+    {
+     "prompt": "first",
+     "record": "mine",
+     "events": [
+      [
+       "close",
+       0
+      ]
+     ]
+    },
+    {
+     "prompt": "second",
+     "recordBefore": "theirs",
+     "events": [
+      [
+       "close",
+       0
+      ]
+     ]
+    },
+    {
+     "prompt": "third",
+     "events": [
+      [
+       "close",
+       0
+      ]
+     ]
+    }
+   ],
+   "sessionId": {
+    "sessionId": "/work"
+   },
+   "spawns": [
+    {
+     "args": [
+      "--sandbox",
+      "--add-dir",
+      "/work",
+      "--print-timeout",
+      "10m",
+      "--print",
+      "first"
+     ],
+     "stdio": [
+      "ignore",
+      "pipe",
+      "pipe"
+     ],
+     "cwd": "/work"
+    },
+    {
+     "args": [
+      "--conversation",
+      "mine",
+      "--sandbox",
+      "--add-dir",
+      "/work",
+      "--print-timeout",
+      "10m",
+      "--print",
+      "second"
+     ],
+     "stdio": [
+      "ignore",
+      "pipe",
+      "pipe"
+     ],
+     "cwd": "/work"
+    },
+    {
+     "args": [
+      "--conversation",
+      "mine",
+      "--sandbox",
+      "--add-dir",
+      "/work",
+      "--print-timeout",
+      "10m",
+      "--print",
+      "third"
+     ],
+     "stdio": [
+      "ignore",
+      "pipe",
+      "pipe"
+     ],
+     "cwd": "/work"
+    }
+   ],
+   "messages": [
+    {
+     "type": "status",
+     "status": "running"
+    },
+    {
+     "type": "status",
+     "status": "idle"
+    },
+    {
+     "type": "status",
+     "status": "running"
+    },
+    {
+     "type": "status",
+     "status": "idle"
+    },
+    {
+     "type": "status",
+     "status": "running"
+    },
+    {
+     "type": "status",
+     "status": "idle"
+    }
+   ],
+   "logs": [
+    "pinned agy conversation mine"
+   ],
+   "results": [
+    {
+     "ok": true,
+     "kills": []
+    },
+    {
+     "ok": true,
+     "kills": []
+    },
+    {
+     "ok": true,
+     "kills": []
+    }
+   ]
+  },
+  {
+   "name": "pin_after_failed_turn",
+   "init": {
+    "permissionMode": "default",
+    "recorded": null
+   },
+   "turns": [
+    {
+     "prompt": "first",
+     "record": "made-then-failed",
+     "events": [
+      [
+       "close",
+       2
+      ]
+     ]
+    },
+    {
+     "prompt": "second",
+     "events": [
+      [
+       "close",
+       0
+      ]
+     ]
+    }
+   ],
+   "sessionId": {
+    "sessionId": "/work"
+   },
+   "spawns": [
+    {
+     "args": [
+      "--sandbox",
+      "--add-dir",
+      "/work",
+      "--print-timeout",
+      "10m",
+      "--print",
+      "first"
+     ],
+     "stdio": [
+      "ignore",
+      "pipe",
+      "pipe"
+     ],
+     "cwd": "/work"
+    },
+    {
+     "args": [
+      "--conversation",
+      "made-then-failed",
+      "--sandbox",
+      "--add-dir",
+      "/work",
+      "--print-timeout",
+      "10m",
+      "--print",
+      "second"
+     ],
+     "stdio": [
+      "ignore",
+      "pipe",
+      "pipe"
+     ],
+     "cwd": "/work"
+    }
+   ],
+   "messages": [
+    {
+     "type": "status",
+     "status": "running"
+    },
+    {
+     "type": "status",
+     "status": "error",
+     "detail": "agy exited with code 2"
+    },
+    {
+     "type": "status",
+     "status": "running"
+    },
+    {
+     "type": "status",
+     "status": "idle"
+    }
+   ],
+   "logs": [
+    "pinned agy conversation made-then-failed"
+   ],
+   "results": [
+    {
+     "error": "agy exited with code 2",
+     "kills": []
+    },
+    {
+     "ok": true,
+     "kills": []
+    }
+   ]
+  },
+  {
+   "name": "enoent_then_close",
+   "init": {
+    "permissionMode": "default",
+    "recorded": null
+   },
+   "turns": [
+    {
+     "prompt": "hi",
+     "events": [
+      [
+       "error",
+       "ENOENT",
+       "spawn agy ENOENT"
+      ],
+      [
+       "close",
+       null
+      ]
+     ]
+    }
+   ],
+   "sessionId": {
+    "sessionId": "/work"
+   },
+   "spawns": [
+    {
+     "args": [
+      "--sandbox",
+      "--add-dir",
+      "/work",
+      "--print-timeout",
+      "10m",
+      "--print",
+      "hi"
+     ],
+     "stdio": [
+      "ignore",
+      "pipe",
+      "pipe"
+     ],
+     "cwd": "/work"
+    }
+   ],
+   "messages": [
+    {
+     "type": "status",
+     "status": "running"
+    },
+    {
+     "type": "status",
+     "status": "error",
+     "detail": "agy executable not found. Install the Antigravity CLI, or set HAPPY_AGY_PATH to its absolute path (tried 'agy' on PATH and ~/.local/bin/agy)."
+    }
+   ],
+   "logs": [],
+   "results": [
+    {
+     "error": "spawn agy ENOENT",
+     "kills": []
+    }
+   ]
+  },
+  {
+   "name": "other_spawn_error",
+   "init": {
+    "permissionMode": "default",
+    "recorded": null
+   },
+   "turns": [
+    {
+     "prompt": "hi",
+     "record": "not-adopted-on-error",
+     "events": [
+      [
+       "error",
+       "EACCES",
+       "spawn agy EACCES"
+      ],
+      [
+       "close",
+       null
+      ]
+     ]
+    },
+    {
+     "prompt": "again",
+     "events": [
+      [
+       "close",
+       0
+      ]
+     ]
+    }
+   ],
+   "sessionId": {
+    "sessionId": "/work"
+   },
+   "spawns": [
+    {
+     "args": [
+      "--sandbox",
+      "--add-dir",
+      "/work",
+      "--print-timeout",
+      "10m",
+      "--print",
+      "hi"
+     ],
+     "stdio": [
+      "ignore",
+      "pipe",
+      "pipe"
+     ],
+     "cwd": "/work"
+    },
+    {
+     "args": [
+      "--sandbox",
+      "--add-dir",
+      "/work",
+      "--print-timeout",
+      "10m",
+      "--print",
+      "again"
+     ],
+     "stdio": [
+      "ignore",
+      "pipe",
+      "pipe"
+     ],
+     "cwd": "/work"
+    }
+   ],
+   "messages": [
+    {
+     "type": "status",
+     "status": "running"
+    },
+    {
+     "type": "status",
+     "status": "error",
+     "detail": "spawn agy EACCES"
+    },
+    {
+     "type": "status",
+     "status": "running"
+    },
+    {
+     "type": "status",
+     "status": "idle"
+    }
+   ],
+   "logs": [
+    "agy conversation cache unchanged after turn; not adopting (will retry next turn)"
+   ],
+   "results": [
+    {
+     "error": "spawn agy EACCES",
+     "kills": []
+    },
+    {
+     "ok": true,
+     "kills": []
+    }
+   ]
+  },
+  {
+   "name": "cancel_then_close_null",
+   "init": {
+    "permissionMode": "default",
+    "recorded": null
+   },
+   "turns": [
+    {
+     "prompt": "hi",
+     "cancel": true,
+     "events": [
+      [
+       "stdout",
+       "x"
+      ],
+      [
+       "close",
+       null
+      ]
+     ]
+    }
+   ],
+   "sessionId": {
+    "sessionId": "/work"
+   },
+   "spawns": [
+    {
+     "args": [
+      "--sandbox",
+      "--add-dir",
+      "/work",
+      "--print-timeout",
+      "10m",
+      "--print",
+      "hi"
+     ],
+     "stdio": [
+      "ignore",
+      "pipe",
+      "pipe"
+     ],
+     "cwd": "/work"
+    }
+   ],
+   "messages": [
+    {
+     "type": "status",
+     "status": "running"
+    },
+    {
+     "type": "model-output",
+     "textDelta": "x"
+    },
+    {
+     "type": "status",
+     "status": "error",
+     "detail": "agy exited with code null"
+    }
+   ],
+   "logs": [
+    "agy conversation cache unchanged after turn; not adopting (will retry next turn)"
+   ],
+   "results": [
+    {
+     "error": "agy exited with code null",
+     "kills": [
+      "SIGTERM"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "mode_model_switches",
+   "init": {
+    "permissionMode": "default",
+    "model": "Gemini 3.1 Pro (High)",
+    "printTimeout": "30s",
+    "recorded": null
+   },
+   "turns": [
+    {
+     "prompt": "a",
+     "mode": "yolo",
+     "events": [
+      [
+       "close",
+       0
+      ]
+     ]
+    },
+    {
+     "prompt": "b",
+     "mode": "acceptEdits",
+     "model": "Claude Sonnet 4.6 (Thinking)",
+     "events": [
+      [
+       "close",
+       0
+      ]
+     ]
+    },
+    {
+     "prompt": "c",
+     "mode": "plan",
+     "model": null,
+     "events": [
+      [
+       "close",
+       0
+      ]
+     ]
+    }
+   ],
+   "sessionId": {
+    "sessionId": "/work"
+   },
+   "spawns": [
+    {
+     "args": [
+      "--model",
+      "Gemini 3.1 Pro (High)",
+      "--dangerously-skip-permissions",
+      "--add-dir",
+      "/work",
+      "--print-timeout",
+      "30s",
+      "--print",
+      "a"
+     ],
+     "stdio": [
+      "ignore",
+      "pipe",
+      "pipe"
+     ],
+     "cwd": "/work"
+    },
+    {
+     "args": [
+      "--model",
+      "Claude Sonnet 4.6 (Thinking)",
+      "--dangerously-skip-permissions",
+      "--add-dir",
+      "/work",
+      "--print-timeout",
+      "30s",
+      "--print",
+      "b"
+     ],
+     "stdio": [
+      "ignore",
+      "pipe",
+      "pipe"
+     ],
+     "cwd": "/work"
+    },
+    {
+     "args": [
+      "--sandbox",
+      "--add-dir",
+      "/work",
+      "--print-timeout",
+      "30s",
+      "--print",
+      "c"
+     ],
+     "stdio": [
+      "ignore",
+      "pipe",
+      "pipe"
+     ],
+     "cwd": "/work"
+    }
+   ],
+   "messages": [
+    {
+     "type": "status",
+     "status": "running"
+    },
+    {
+     "type": "status",
+     "status": "idle"
+    },
+    {
+     "type": "status",
+     "status": "running"
+    },
+    {
+     "type": "status",
+     "status": "idle"
+    },
+    {
+     "type": "status",
+     "status": "running"
+    },
+    {
+     "type": "status",
+     "status": "idle"
+    }
+   ],
+   "logs": [
+    "agy conversation cache unchanged after turn; not adopting (will retry next turn)",
+    "agy conversation cache unchanged after turn; not adopting (will retry next turn)",
+    "agy conversation cache unchanged after turn; not adopting (will retry next turn)"
+   ],
+   "results": [
+    {
+     "ok": true,
+     "kills": []
+    },
+    {
+     "ok": true,
+     "kills": []
+    },
+    {
+     "ok": true,
+     "kills": []
+    }
+   ]
+  }
+ ]
+}
